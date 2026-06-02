@@ -1,0 +1,38 @@
+digraph kalman_filter {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="measurement z", shape=ellipse, fillcolor="#FEF3C7"];
+
+    init_check [label="initialized?", shape=diamond, fillcolor="#FEF9C3"];
+
+    init_block [label="estimate = z\nerr_est = R\ninitialized = True\nreturn z", fillcolor="#FCE7F3"];
+
+    prior [label="prior_est = estimate\nprior_err = err_est + Q", fillcolor="#DBEAFE"];
+
+    gain [label="K = prior_err / \n  (prior_err + R)", fillcolor="#DBEAFE"];
+
+    post [label="estimate = prior_est \n  + K * (z - prior_est)\n\nerr_est = (1-K) * prior_err", fillcolor="#DBEAFE"];
+
+    end [label="return estimate (后验)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> init_check;
+    init_check -> init_block [label="否"];
+    init_block -> end;
+    init_check -> prior [label="是"];
+    prior -> gain -> post -> end;
+
+    subgraph cluster_formula {
+        label="卡尔曼 5 步公式";
+        style="rounded,filled";
+        fillcolor="#FFF7ED";
+        fontname="Noto Sans CJK SC";
+        f1 [label="先验预测\nx̂⁻ = x̂", fillcolor="#FED7AA"];
+        f2 [label="先验协方差\nP⁻ = P + Q", fillcolor="#FED7AA"];
+        f3 [label="卡尔曼增益\nK = P⁻ / (P⁻ + R)", fillcolor="#FED7AA"];
+        f4 [label="后验估计\nx̂ = x̂⁻ + K(z - x̂⁻)", fillcolor="#FED7AA"];
+        f5 [label="后验协方差\nP = (1-K) * P⁻", fillcolor="#FED7AA"];
+        f1 -> f2 -> f3 -> f4 -> f5;
+    }
+}

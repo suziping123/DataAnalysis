@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="insight">
+    <strong>使用说明</strong> &mdash;
+    调整下方参数模拟任意场景，模型基于历史数据（2011-2012）训练，预测该小时段内的预期租赁量。
+</div>
+
+<div class="predict-layout">
+    <div class="card">
+        <h3><span class="ico"></span> 场景参数配置</h3>
+        <form onsubmit="return false;">
+            <div class="predict-form">
+                <div class="form-group">
+                    <label>季节</label>
+                    <select id="season">
+                        <option value="1">春季</option><option value="2">夏季</option>
+                        <option value="3" selected>秋季</option><option value="4">冬季</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>年份</label>
+                    <select id="yr"><option value="0">2011</option><option value="1" selected>2012</option></select>
+                </div>
+                <div class="form-group">
+                    <label>月份</label>
+                    <select id="mnth">
+                        <option value="6" selected>6 月</option><option value="1">1 月</option><option value="2">2 月</option>
+                        <option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option>
+                        <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+                        <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>星期</label>
+                    <select id="weekday">
+                        <option value="1">周一</option><option value="2">周二</option><option value="3">周三</option>
+                        <option value="4">周四</option><option value="5">周五</option>
+                        <option value="6">周六</option><option value="0">周日</option>
+                    </select>
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                    <label>小时: <span style="color:var(--accent);font-weight:600" id="hr-label">17</span>:00</label>
+                    <input type="range" id="hr" min="0" max="23" value="17" oninput="document.getElementById('hr-label').textContent=this.value">
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                    <label>温度: <span style="color:var(--accent);font-weight:600" id="temp-label">25</span> &deg;C</label>
+                    <input type="range" id="temp-slider" min="0" max="41" value="25" oninput="var v=this.value;document.getElementById('temp-label').textContent=v;document.getElementById('temp').value=(v/41).toFixed(3)">
+                    <input type="hidden" id="temp" value="0.610">
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                    <label>湿度: <span style="color:var(--accent);font-weight:600" id="hum-label">60</span> %</label>
+                    <input type="range" id="hum-slider" min="0" max="100" value="60" oninput="var v=this.value;document.getElementById('hum-label').textContent=v;document.getElementById('hum').value=(v/100).toFixed(3)">
+                    <input type="hidden" id="hum" value="0.60">
+                </div>
+                <div class="form-group" style="grid-column:1/-1">
+                    <label>风速: <span style="color:var(--accent);font-weight:600" id="wind-label">15</span></label>
+                    <input type="range" id="wind-slider" min="0" max="67" value="15" oninput="var v=this.value;document.getElementById('wind-label').textContent=v;document.getElementById('windspeed').value=(v/67).toFixed(3)">
+                    <input type="hidden" id="windspeed" value="0.224">
+                </div>
+                <div class="form-group">
+                    <label>天气状况</label>
+                    <select id="weathersit">
+                        <option value="1" selected>晴朗/少云</option><option value="2">薄雾/多云</option>
+                        <option value="3">小雪/小雨</option><option value="4">大雨/冰雹</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display:flex;align-items:flex-end;gap:1.5rem;padding-top:.5rem">
+                    <label style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;text-transform:none;letter-spacing:0;color:var(--text)">
+                        <input type="checkbox" id="workingday" checked> 工作日
+                    </label>
+                    <label style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;text-transform:none;letter-spacing:0;color:var(--text)">
+                        <input type="checkbox" id="holiday"> 节假日
+                    </label>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:1.2rem">
+                <button type="button" class="btn-predict" onclick="doPredict()">预测租赁量</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card" style="display:flex;align-items:center;justify-content:center;flex-direction:column">
+        <div id="predict-result" style="display:none;text-align:center">
+            <div style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">预测结果</div>
+            <div class="predict-num" id="pred-num">--</div>
+            <div style="font-size:.82rem;color:var(--muted);margin-top:.3rem">次 / 小时</div>
+        </div>
+        <div id="predict-empty" style="text-align:center;color:var(--muted)">
+            <div style="font-size:3rem;opacity:.15;margin-bottom:.5rem">&#9636;</div>
+            <div style="font-size:.85rem">配置参数后点击预测</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function doPredict(){
+    var d={season:+document.getElementById('season').value,yr:+document.getElementById('yr').value,
+        mnth:+document.getElementById('mnth').value,
+        holiday:document.getElementById('holiday').checked?1:0,
+        weekday:+document.getElementById('weekday').value,
+        workingday:document.getElementById('workingday').checked?1:0,
+        weathersit:+document.getElementById('weathersit').value,
+        temp:+document.getElementById('temp').value,
+        atemp:+document.getElementById('temp').value,
+        hum:+document.getElementById('hum').value,
+        windspeed:+document.getElementById('windspeed').value,
+        hr:+document.getElementById('hr').value};
+    document.getElementById('predict-empty').style.display='none';
+    document.getElementById('predict-result').style.display='block';
+    var el=document.getElementById('pred-num');el.textContent='...';
+    fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.json()}).then(function(r){
+        if(r.status==='ok'&&typeof r.prediction==='number'&&isFinite(r.prediction)){
+            var t=Date.now(),f=0,t0=Math.max(0,Math.round(r.prediction));
+            (function s(){var p=Math.min((Date.now()-t)/500,1);el.textContent=Math.round(f+(t0-f)*p);if(p<1)requestAnimationFrame(s)})();
+        }else el.textContent='ERR';
+    }).catch(function(){el.textContent='ERR'});
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+<!--
+ * @Author: suziping123 yunzhiming123@gmail.com
+ * @Date: 2026-05-27 14:54:31
+ * @LastEditors: suziping123 yunzhiming123@gmail.com
+ * @LastEditTime: 2026-05-30 17:03:52
+ * @FilePath: \analysis\webapp\templates\overview.html
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+{% extends "base.html" %}
+{% block content %}
+<script id="__charts_meta" type="application/json">{{ charts | tojson }}</script>
+
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-label">总租赁量</div>
+        <div class="kpi-value" style="color:var(--accent)">{{ kpis.total }}</div>
+        <div class="kpi-sub">2011-2012 两年累计</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">注册用户占比</div>
+        <div class="kpi-value" style="color:var(--green)">{{ kpis.reg_pct }}</div>
+        <div class="kpi-sub">通勤主力 · 忠诚度高</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">年增长率</div>
+        <div class="kpi-value" style="color:var(--amber)">{{ kpis.growth }}</div>
+        <div class="kpi-sub">2012 年 vs 2011 年</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">模型精确度 (R²)</div>
+        <div class="kpi-value" style="color:var(--red)">{{ kpis.r2 }}</div>
+        <div class="kpi-sub">Random Forest + 卡尔曼滤波</div>
+    </div>
+</div>
+
+<div class="insight">
+    <strong>核心结论</strong> &mdash;
+    秋季为绝对旺季（日均 <strong>5,644</strong> 次），春季最低迷（日均 <strong>2,604</strong> 次），差距 2.17 倍。
+    2012 年同比增长 <strong>+64.4%</strong>，市场需求高速扩张。
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3><span class="ico"></span> 季节趋势</h3>
+        <div class="chart-wrap"><div id="{{ charts['season']['id'] }}" style="width:550px;height:380px;"></div></div>
+    </div>
+    <div class="card">
+        <h3><span class="ico"></span> 年度对比 2011 vs 2012</h3>
+        <div class="chart-wrap"><div id="{{ charts['year']['id'] }}" style="width:550px;height:380px;"></div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">时间序列趋势</div>
+    <div class="card">
+        <h3><span class="ico"></span> 每日租赁量 + 7日移动平均</h3>
+        <img class="static-img" src="/reports/time_trend.png" style="max-width:100%;" alt="时间趋势">
+        <div class="static-wrap"><div class="caption">
+            <strong>解读：</strong> 蓝色为每日实际值，红色为 7 日移动平均。可见明显的季节性波动——夏季和秋季持续高位，冬季大幅回落。2012 年整体水平明显高于 2011 年，印证 +64.4% 的年增长。
+        </div></div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+digraph plot_weather {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+
+    fig [label="fig, axes = plt.subplots\n(2, 2, figsize=(14,10))", fillcolor="#DBEAFE"];
+
+    s1 [label="ax[0,0] 温度散点\ntemp*41 vs cnt (alpha=0.3)", fillcolor="#DBEAFE"];
+    s2 [label="ax[0,1] 湿度散点\nhum*100 vs cnt (橙色)", fillcolor="#DBEAFE"];
+    s3 [label="ax[1,0] 风速散点\nwindspeed*67 vs cnt (绿色)", fillcolor="#DBEAFE"];
+
+    s4_grp [label="groupby('weathersit')\n.mean()", fillcolor="#DBEAFE"];
+    s4_map [label="1-4 → [晴,薄雾,小雪,大雨]", fillcolor="#FCE7F3"];
+    s4_bar [label="ax[1,1] 4 色柱状\nindigo/purple 渐变", fillcolor="#DBEAFE"];
+
+    sup [label="fig.suptitle(\n  '天气因素对租赁量的影响'\n)", fillcolor="#FCE7F3"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig;
+    fig -> s1;
+    fig -> s2;
+    fig -> s3;
+    fig -> s4_grp -> s4_map -> s4_bar;
+    {s1, s2, s3, s4_bar} -> sup [label="统一标题"];
+    sup -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

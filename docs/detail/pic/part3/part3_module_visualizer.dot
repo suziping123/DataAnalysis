@@ -1,0 +1,42 @@
+digraph module_visualizer {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    start [label="DataFrame df", shape=ellipse, fillcolor="#FEF3C7"];
+
+    subgraph cluster_vis {
+        label="BikeShareVisualizer (visualization.py:26-251)";
+        style="rounded,filled";
+        fillcolor="#F0F9FF";
+        fontname="Noto Sans CJK SC";
+
+        setup [label="setup_chinese_font()\n模块级函数", shape=underline, fillcolor="#FEF3C7"];
+
+        time [label="plot_hourly_pattern\n折线+阴影 (按小时)"];
+        day [label="plot_daily_pattern\n柱状+误差棒 (按星期)"];
+        season [label="plot_seasonal_pattern\n四季色柱状"];
+        weather [label="plot_weather_impact\n2×2 子图 (温/湿/风/天)"];
+        user [label="plot_user_type_comparison\n饼图+折线"];
+        trend [label="plot_trend\n日线+7日均线"];
+        heatmap [label="plot_hour_weekday_heatmap\n星期×小时热力"];
+        corr [label="plot_correlation_heatmap\n数值特征相关矩阵"];
+        imp [label="plot_feature_importance\n横向条形"];
+        perf [label="plot_model_performance\n散点+残差直方"];
+    }
+
+    end [label="PNG 文件 + Figure 对象", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> setup [style=dashed, color="#9CA3AF"];
+    setup -> time;
+    setup -> day;
+    setup -> season;
+    setup -> weather;
+    setup -> user;
+    setup -> trend;
+    setup -> heatmap;
+    setup -> corr;
+    setup -> imp;
+    setup -> perf;
+    {time, day, season, weather, user, trend, heatmap, corr, imp, perf} -> end;
+}

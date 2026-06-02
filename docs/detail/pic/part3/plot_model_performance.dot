@@ -1,0 +1,28 @@
+digraph plot_perf {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="y_true, y_pred, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, axes = plt.subplots\n(1, 2, figsize=(14,6))", fillcolor="#DBEAFE"];
+
+    scatter [label="axes[0]: 散点\ny_true vs y_pred (alpha=0.5)\n+ y=x 参考线 (红虚线)", fillcolor="#DBEAFE"];
+
+    residuals [label="residuals = y_true - y_pred", fillcolor="#DBEAFE"];
+
+    hist [label="axes[1]: 直方图\nbins=50, alpha=0.7\n+ 0 线 (红虚)", fillcolor="#DBEAFE"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig;
+    fig -> scatter;
+    start -> residuals -> hist;
+    scatter -> save_decide;
+    hist -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

@@ -1,0 +1,15 @@
+digraph make_user_pie {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_user_pie()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    sum_n [label="casual_t = hour_df['casual'].sum()\nreg_t = hour_df['registered'].sum()", fillcolor="#DBEAFE"];
+
+    pie [label="Pie(chart_id='pie_user',\n  width=550px, height=380px)\n\n.add('', [\n  ('临时用户', casual_t),\n  ('注册用户', reg_t)\n])\n.radius=['40%', '72%']\n.label: '{b}: {d}%'", fillcolor="#DBEAFE"];
+
+    end [label="return _chart_meta(c)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> sum_n -> pie -> end;
+}

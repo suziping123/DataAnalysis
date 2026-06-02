@@ -1,0 +1,34 @@
+digraph add_kalman_feature {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, column='cnt'\nQ=1e-5, R=0.5²", shape=ellipse, fillcolor="#FEF3C7"];
+
+    copy [label="df_copy = df.copy()", fillcolor="#DBEAFE"];
+
+    col_check [label="column in df ?", shape=diamond, fillcolor="#FEF9C3"];
+    err [label="raise ValueError", shape=octagon, fillcolor="#FECACA"];
+
+    sort_decide [label="dteday & hr ?", shape=diamond, fillcolor="#FEF9C3"];
+
+    sort_both [label="sort(['dteday','hr'])\n.reset_index()", fillcolor="#DBEAFE"];
+    sort_date [label="sort('dteday')\n.reset_index()", fillcolor="#DBEAFE"];
+
+    inst [label="kf = KalmanFilter1D\n(Q, R)", fillcolor="#DBEAFE"];
+
+    smooth [label="kalman_smoothed = \n  kf.filter_batch(values)", fillcolor="#DBEAFE"];
+
+    add_col [label="df['cnt_kalman_trend'] = \n  kalman_smoothed", fillcolor="#FCE7F3"];
+
+    end [label="return df_copy", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> copy -> col_check;
+    col_check -> err [label="否"];
+    col_check -> sort_decide [label="是"];
+    sort_decide -> sort_both [label="都有"];
+    sort_decide -> sort_date [label="仅 dteday"];
+    sort_both -> inst;
+    sort_date -> inst;
+    inst -> smooth -> add_col -> end;
+}

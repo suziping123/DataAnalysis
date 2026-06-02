@@ -1,0 +1,32 @@
+digraph module_overview {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    start [label="DataFrame df", shape=ellipse, fillcolor="#FEF3C7"];
+
+    subgraph cluster_analyzer {
+        label="BikeShareAnalyzer (analysis.py:12-155)";
+        style="rounded,filled";
+        fillcolor="#F0F9FF";
+        fontname="Noto Sans CJK SC";
+
+        time [label="time_pattern_analysis\n按 hr 聚合 cnt"];
+        weather [label="weather_impact_analysis\nweathersit 分组 + 7列相关矩阵"];
+        user [label="user_type_analysis\ncasual vs registered 占比 + 分组"];
+        trend [label="trend_analysis\n7日移动平均 + pct_change"];
+        anomaly [label="detect_anomalies\nZ-score 异常标记"];
+        combo [label="feature_combination_comparison\n4种特征组合消融实验"];
+    }
+
+    end [label="DataFrame / Dict 报告", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> time -> end;
+    start -> weather -> end;
+    start -> user -> end;
+    start -> trend -> end;
+    start -> anomaly -> end;
+    start -> combo -> end;
+
+    combo -> time [label="复用 split_time_series", style=dashed, color="#9CA3AF", fontsize=9];
+}

@@ -1,0 +1,26 @@
+digraph setup_chinese_font {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="调用 setup_chinese_font()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    win_block [label="Windows 版 (已注释备查)\nSimHei / Microsoft YaHei\nrcParams 直接配置", fillcolor="#E5E7EB"];
+    linux_block [label="Linux 版 (当前生效)\n加载 NotoSansCJK.ttf\n→ fontManager.addfont()", fillcolor="#DBEAFE"];
+
+    check [label="字体文件存在 ?", shape=diamond, fillcolor="#FEF9C3"];
+    add [label="fm.fontManager\n.addfont(path)", fillcolor="#DBEAFE"];
+
+    rc [label="rcParams['font.sans-serif']\n= ['Noto Sans CJK SC',\n   'Noto Sans CJK JP',\n   'DejaVu Sans']\n\nrcParams['axes.unicode_minus']\n= False", fillcolor="#FCE7F3"];
+
+    style [label="sns.set_style('whitegrid')", fillcolor="#FCE7F3"];
+
+    end [label="中文字体就绪", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> win_block [label="分支 1", style=dashed, color="#9CA3AF"];
+    start -> linux_block [label="分支 2"];
+    linux_block -> check;
+    check -> add [label="存在"];
+    check -> rc [label="不存在，跳过", style=dashed];
+    add -> rc -> style -> end;
+}

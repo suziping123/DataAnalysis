@@ -1,0 +1,47 @@
+digraph module_webapp {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    start [label="Flask app 启动", shape=ellipse, fillcolor="#FEF3C7"];
+
+    init_model_n [label="init_model()\n加载/训练 joblib RF", fillcolor="#DBEAFE"];
+
+    cache [label="init_cache()\n预生成 12 张图表", fillcolor="#FCE7F3"];
+
+    subgraph cluster_charts {
+        label="图表工厂 (make_*)";
+        style="rounded,filled";
+        fillcolor="#F0F9FF";
+        fontname="Noto Sans CJK SC";
+        c1 [label="make_heatmap"];
+        c2 [label="make_hourly_line"];
+        c3 [label="make_season_trend"];
+        c4 [label="make_user_pie"];
+        c5 [label="make_year_bar"];
+        c6 [label="make_weather_box"];
+        c7 [label="make_model_bar"];
+        c8 [label="make_feature_bar"];
+        c9 [label="make_feature_compare_bar"];
+        c10 [label="make_prediction_compare_scatter"];
+    }
+
+    scatter_n [label="_make_scatter()\n复用工厂 (温度/湿度)", fillcolor="#DBEAFE"];
+    residual [label="generate_prediction_residual_plot_base64()\n→ base64 PNG", fillcolor="#DBEAFE"];
+    kpi [label="kpi_data()\n→ 4 个 KPI", fillcolor="#DBEAFE"];
+
+    routes [label="Flask 路由 (10 个)\n→ render_template", shape=box3d, fillcolor="#FCE7F3"];
+
+    api [label="api_predict()\nPOST 接收 JSON\n→ 预测 int", fillcolor="#DBEAFE"];
+
+    end [label="HTML 页面 / JSON", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> init_model_n -> cache;
+    cache -> {c1,c2,c3,c4,c5,c6,c7,c8,c9,c10} [style=dashed];
+    c6 -> scatter_n [label="不依赖"];
+    {c1,c2,c3,c4,c5,c7,c8,c9,c10} -> routes;
+    residual -> routes;
+    kpi -> routes [label="通过 /overview", style=dashed];
+    routes -> end;
+    api -> end;
+}

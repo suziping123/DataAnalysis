@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享单车需求预测工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#FAFBFC;
+            --surface:#FFFFFF;
+            --border:#E8EAED;
+            --text:#1A202C;
+            --muted:#687076;
+            --accent:#5E6AD2;
+            --green:#0EA95B;
+            --amber:#F5A623;
+            --red:#E5484D;
+            --shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+            --shadow-hover:0 4px 12px rgba(0,0,0,0.08);
+            --radius:10px;
+        }
+        body{
+            font-family:'Inter',-apple-system,'Microsoft YaHei','PingFang SC',sans-serif;
+            background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;
+        }
+        .nav{
+            position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.82);
+            backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--border);
+            display:flex;align-items:center;padding:0 2rem;gap:2rem;
+        }
+        .nav-brand{
+            font-size:.95rem;font-weight:600;color:var(--text);text-decoration:none;
+            display:flex;align-items:center;gap:.5rem;letter-spacing:-0.3px;
+        }
+        .nav-brand .dot{
+            width:8px;height:8px;border-radius:50%;background:var(--accent);
+        }
+        .nav-links{display:flex;list-style:none;gap:2px}
+        .nav-links a{
+            color:var(--muted);text-decoration:none;padding:.75rem 1rem;
+            font-size:.82rem;font-weight:500;border-radius:6px;transition:all .15s;
+            letter-spacing:-0.2px;
+        }
+        .nav-links a:hover{color:var(--text);background:rgba(94,106,210,0.03)}
+        .nav-links a.active{color:var(--accent);font-weight:600;background:rgba(94,106,210,0.06)}
+
+        .main{max-width:1320px;margin:0 auto;padding:1.5rem 2rem}
+
+        .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+        .kpi-card{
+            background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+            padding:1.2rem 1.4rem;box-shadow:var(--shadow);transition:all .2s;
+        }
+        .kpi-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+        .kpi-label{font-size:.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.25rem}
+        .kpi-value{font-size:1.8rem;font-weight:700;letter-spacing:-1px}
+        .kpi-card .kpi-sub{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+
+        .section{margin-bottom:1.5rem}
+        .section-title{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+        .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+        .grid{display:grid;gap:1rem}
+        .grid-2{grid-template-columns:1fr 1fr}
+        .grid-3{grid-template-columns:1fr 1fr 1fr}
+        .grid-2-1{grid-template-columns:2fr 1fr}
+
+        .card{
+            background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+            padding:1.2rem;box-shadow:var(--shadow);
+        }
+        .card h3{
+            font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.8rem;
+            display:flex;align-items:center;gap:.5rem;letter-spacing:-0.2px;
+        }
+        .card h3 .ico{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+        .chart-wrap{display:flex;justify-content:center}
+
+        .static-img{border-radius:8px;border:1px solid var(--border);display:block;margin:0 auto;background:#fff}
+        .static-wrap{position:relative}
+        .static-wrap .caption{
+            font-size:.76rem;color:var(--muted);margin-top:.6rem;line-height:1.5;
+            padding:.6rem .8rem;background:#F8FAFC;border-radius:6px;
+        }
+        .static-wrap .caption strong{color:var(--accent);font-weight:600}
+
+        .insight{
+            background:rgba(94,106,210,0.04);border:1px solid rgba(94,106,210,0.15);
+            border-radius:var(--radius);padding:.8rem 1.2rem;font-size:.82rem;
+            color:var(--muted);line-height:1.6;margin-bottom:1rem;
+        }
+        .insight strong{color:var(--accent)}
+
+        .feature-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.5rem}
+        .feature-table th{background:#F8FAFC;color:var(--muted);padding:.6rem .8rem;text-align:left;font-weight:500;font-size:.73rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border)}
+        .feature-table td{padding:.55rem .8rem;border-bottom:1px solid var(--border);color:var(--text)}
+        .feature-table tr:hover{background:#F8FAFC}
+        .good{color:var(--green);font-weight:600}
+        .bad{color:var(--red);font-weight:600}
+
+        .predict-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+        .predict-form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.2rem}
+        .form-group{display:flex;flex-direction:column;gap:.25rem}
+        .form-group label{font-size:.73rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+        .form-group select,.form-group input[type=range]{
+            border:1px solid var(--border);border-radius:6px;padding:.45rem .6rem;
+            font-size:.85rem;color:var(--text);background:var(--surface);
+        }
+        .form-group input[type=range]{accent-color:var(--accent);padding:0}
+        .range-val{color:var(--accent);font-weight:600}
+
+        .btn-predict{
+            background:var(--accent);color:#fff;border:none;padding:.6rem 2rem;
+            font-size:.9rem;font-weight:600;border-radius:8px;cursor:pointer;
+            transition:all .2s;letter-spacing:-0.2px;
+        }
+        .btn-predict:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 4px 16px rgba(94,106,210,0.3)}
+
+        .predict-result{text-align:center}
+        .predict-num{font-size:4rem;font-weight:700;color:var(--accent);letter-spacing:-3px;line-height:1}
+
+        .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+
+        @media(max-width:768px){
+            .kpi-row{grid-template-columns:repeat(2,1fr)}
+            .grid-2,.grid-3,.grid-2-1,.predict-layout,.report-grid{grid-template-columns:1fr}
+            .nav-links a{padding:.6rem .5rem;font-size:.72rem}
+            .predict-form{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <a class="nav-brand" href="/overview"><span class="dot"></span> 需求预测工作台</a>
+    <ul class="nav-links">
+        <li><a href="/overview" class="{% if active == 'overview' %}active{% endif %}">总览</a></li>
+        <li><a href="/time" class="{% if active == 'time' %}active{% endif %}">时间维度</a></li>
+        <li><a href="/weather" class="{% if active == 'weather' %}active{% endif %}">天气影响</a></li>
+        <li><a href="/user_season" class="{% if active == 'user_season' %}active{% endif %}">用户与季节</a></li>
+        <li><a href="/compare" class="{% if active == 'compare' %}active{% endif %}">模型对比</a></li>
+        <li><a href="/predict" class="{% if active == 'predict' %}active{% endif %}">预测模拟</a></li>
+        <li><a href="/report" class="{% if active == 'report' %}active{% endif %}">分析报告</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+{% block content %}{% endblock %}
+</div>
+
+<script>
+(function(){
+    var el=document.getElementById('__charts_meta');
+    if(!el)return;
+    var data=JSON.parse(el.textContent);
+    
+    function parseFuncString(obj) {
+        for (var key in obj) {
+            if (typeof obj[key] === 'string' && obj[key].indexOf('function(') === 0) {
+                obj[key] = eval('(' + obj[key] + ')');
+            } else if (typeof obj[key] === 'object') {
+                parseFuncString(obj[key]);
+            }
+        }
+    }
+    
+    Object.values(data).forEach(function(c){
+        var d=document.getElementById(c.id);
+        if(!d)return;
+        var ch=echarts.init(d);
+        var opts = JSON.parse(c.options);
+        parseFuncString(opts);
+        ch.setOption(opts);
+        window.addEventListener('resize',function(){ch.resize()});
+    });
+})();
+</script>
+</body>
+</html>

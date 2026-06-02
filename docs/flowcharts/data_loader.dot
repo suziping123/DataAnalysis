@@ -1,0 +1,21 @@
+digraph data_loader {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    init [label="__init__\n推断 dataset/ 路径\n校验存在性", fillcolor="#A7F3D0"];
+    load_hour [label="load_hour_data()\n读 hour.csv\ndteday→datetime"];
+    load_day [label="load_day_data()\n读 day.csv\ndteday→datetime"];
+    load_all [label="load_all()", fillcolor="#FDE68A"];
+    decode [label="decode_features()\nseason/weathersit/weekday→中文\ntemp×41, hum×100 ..."];
+    split [label="split_time_series()\n8:1:1 时序划分", fillcolor="#FDE68A"];
+
+    init -> load_hour;
+    init -> load_day;
+    init -> load_all;
+    load_all -> load_hour [style=dashed, label="内部调用"];
+    load_all -> load_day [style=dashed, label="内部调用"];
+    load_hour -> decode;
+    load_day -> decode;
+    decode -> split;
+}

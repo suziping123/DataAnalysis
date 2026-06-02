@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<script id="__charts_meta" type="application/json">{{ charts | tojson }}</script>
+
+<div class="insight">
+    <strong>核心结论</strong> &mdash;
+    注册用户占 <strong>81.2%</strong>（通勤主力），临时用户占 18.8%。
+    临时用户在非工作日的活跃度是工作日的 <strong>2.2 倍</strong>（57 → 26 次/h）。
+    秋季日均租赁量是春季的 <strong>2.17 倍</strong>（5,644 vs 2,604）。
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3><span class="ico"></span> 用户类型占比</h3>
+        <div class="chart-wrap"><div id="{{ charts['pie']['id'] }}" style="width:550px;height:380px;"></div></div>
+        <div style="text-align:center;margin-top:.4rem">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:.3rem;"></span> 注册 81.2%
+            <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 .3rem 0 1rem;"></span> 临时 18.8%
+        </div>
+    </div>
+    <div class="card">
+        <h3><span class="ico"></span> 季节趋势</h3>
+        <div class="chart-wrap"><div id="{{ charts['season']['id'] }}" style="width:550px;height:380px;"></div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">静态分析图表</div>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3><span class="ico"></span> 按小时用户类型对比 (matplotlib)</h3>
+            <img class="static-img" src="/reports/user_type_comparison.png" style="max-width:100%;height:380px;object-fit:contain;" alt="用户类型对比">
+            <div class="static-wrap"><div class="caption">
+                <strong>解读：</strong> 左图为饼图（注册 81.2% vs 临时 18.8%），右图为按小时对比——注册用户呈现双峰通勤，临时用户全天平缓、周末午后走高。
+            </div></div>
+        </div>
+        <div class="card">
+            <h3><span class="ico"></span> 季节对比 (matplotlib)</h3>
+            <img class="static-img" src="/reports/seasonal_pattern.png" style="max-width:100%;height:380px;object-fit:contain;" alt="季节对比">
+            <div class="static-wrap"><div class="caption">
+                <strong>解读：</strong> 秋季（橙）= 旺季，夏季（黄）= 次高峰，冬季（蓝）和春季（绿）= 低谷。误差线为标准差，秋季波动最大（天气变化幅度大）。
+            </div></div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

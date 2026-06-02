@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="insight" style="margin-bottom:1.5rem">
+    <strong>分析报告</strong> &mdash;
+    以下为基于华盛顿 Capital Bikeshare 2011-2012 年数据 (hour.csv: 17,379条, day.csv: 731条) 的完整分析。
+    所有图表由 matplotlib 生成，完整代码见 <code>notebooks/bike_share_analysis.ipynb</code>。
+</div>
+
+<div class="section">
+    <div class="section-title">一 · 时间模式分析</div>
+    <div class="report-grid">
+        <div class="card">
+            <h3><span class="ico"></span> 按小时租赁模式 &mdash; 双峰通勤</h3>
+            <img class="static-img" src="/reports/hourly_pattern.png" style="max-width:100%;" alt="小时模式">
+            <div class="static-wrap"><div class="caption">
+                <strong>高峰时段：</strong> 17:00 (461次/h) &gt; 18:00 (426次/h) &gt; 08:00 (359次/h) = <strong>早晚双峰</strong><br>
+                <strong>低谷时段：</strong> 04:00 (6次/h) &gt; 03:00 (12次/h) = <strong>凌晨无人使用</strong><br>
+                <strong>调度建议：</strong> 早 7:30 前和晚 16:30 前向通勤热点调车；凌晨 1-5 点安排运维。
+            </div></div>
+        </div>
+        <div class="card">
+            <h3><span class="ico"></span> 按星期租赁模式</h3>
+            <img class="static-img" src="/reports/daily_pattern.png" style="max-width:100%;" alt="星期模式">
+            <div class="static-wrap"><div class="caption">
+                <strong>结论：</strong> 工作日与周末差异极小（177-196 次/h），波动仅 19 次/小时。共享单车既是通勤工具也是休闲工具。
+            </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">二 · 季节与趋势</div>
+    <div class="report-grid">
+        <div class="card">
+            <h3><span class="ico"></span> 季节对比</h3>
+            <img class="static-img" src="/reports/seasonal_pattern.png" style="max-width:100%;" alt="季节对比">
+            <div class="static-wrap"><div class="caption">
+                <strong>旺季：</strong> 秋季 (日均 5,644) &gt; 夏季 (4,992)<br>
+                <strong>淡季：</strong> 冬季 (4,728) &gt; 春季 (2,604)<br>
+                秋季日均是春季的 <strong>2.17 倍</strong>。春季为明显的运营短板。
+            </div></div>
+        </div>
+        <div class="card">
+            <h3><span class="ico"></span> 时间序列趋势 + 7日移动平均</h3>
+            <img class="static-img" src="/reports/time_trend.png" style="max-width:100%;" alt="时间趋势">
+            <div class="static-wrap"><div class="caption">
+                <strong>年增长：</strong> 2011 年总量 124 万 → 2012 年 205 万，同比增长 <strong>+64.4%</strong><br>
+                <strong>周期：</strong> 每年 6-9 月为需求峰值，1-2 月为低谷，呈明显年周期。
+            </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">三 · 小时-星期热力图</div>
+    <div class="card">
+        <h3><span class="ico"></span> 7×24 完整需求画像</h3>
+        <img class="static-img" src="/reports/hour_weekday_heatmap.png" style="max-width:100%;" alt="小时-星期热力图">
+        <div class="static-wrap"><div class="caption">
+            <strong>模式 A (工作日)：</strong> 双峰结构 &mdash; 早 8 点深色竖带 + 晚 17-18 点最深色块<br>
+            <strong>模式 B (周末)：</strong> 午后团状热点 &mdash; 12:00-16:00 连续高位<br>
+            <strong>运维窗口：</strong> 凌晨 0:00-5:00 全黑区域，适合车辆调度/检修/充电<br>
+            <strong>调度建议：</strong> 周三~周五晚高峰最深（下班+周末前出行叠加），需重点保障车辆供给。
+        </div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">四 · 天气影响分析</div>
+    <div class="report-grid">
+        <div class="card">
+            <h3><span class="ico"></span> 天气 vs 租赁量 2×2 全景</h3>
+            <img class="static-img" src="/reports/weather_impact.png" style="max-width:100%;" alt="天气影响">
+            <div class="static-wrap"><div class="caption">
+                <strong>温度：</strong> 正相关 (r=+0.405)，最适骑行温度 20-25℃<br>
+                <strong>湿度：</strong> 负相关 (r=-0.323)，湿冷天骑行意愿大幅下降<br>
+                <strong>风速：</strong> 几乎无影响 (r=+0.093)<br>
+                <strong>天气状况：</strong> 晴朗(205次/h) → 多云(-15%) → 小雨(-45%) → <strong>大雨(-64%)</strong><br>
+                <strong>调度建议：</strong> 雨天推出动态折扣；接入天气 API 提前 24h 预测需求。
+            </div></div>
+        </div>
+        <div class="card">
+            <h3><span class="ico"></span> 特征相关性热力图</h3>
+            <img class="static-img" src="/reports/correlation_heatmap.png" style="max-width:100%;" alt="相关热力图">
+            <div class="static-wrap"><div class="caption">
+                <strong>温度 (temp) × cnt：</strong> +0.41（正相关显著）<br>
+                <strong>湿度 (hum) × cnt：</strong> -0.32（负相关显著）<br>
+                <strong>registered × cnt：</strong> 0.95（注册用户主导总量）<br>
+                节假日、星期与租赁量相关性极低。
+            </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">五 · 用户类型分析</div>
+    <div class="card">
+        <h3><span class="ico"></span> 临时用户 vs 注册用户</h3>
+        <img class="static-img" src="/reports/user_type_comparison.png" style="max-width:100%;" alt="用户类型对比">
+        <div class="static-wrap"><div class="caption">
+            <strong>占比：</strong> 注册用户 81.2%（通勤主力），临时用户 18.8%<br>
+            <strong>工作日：</strong> 注册 168 次/h &gt; 临时 26 次/h (临时占比 13.4%)<br>
+            <strong>非工作日：</strong> 注册 124 次/h &gt; 临时 57 次/h (临时占比 31.5%，翻倍)<br>
+            <strong>运营建议：</strong> 注册用户推月卡/季卡锁定 LTV；临时用户周末推送"景点骑行路线"。
+        </div></div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">六 · 机器学习预测</div>
+    <div class="report-grid">
+        <div class="card">
+            <h3><span class="ico"></span> 预测值 vs 真实值 + 残差分布</h3>
+            <img class="static-img" src="/reports/model_performance.png" style="max-width:100%;" alt="模型性能">
+            <div class="static-wrap"><div class="caption">
+                <strong>Random Forest：</strong> RMSE=72.05, R²=<strong>0.853</strong>（最佳）<br>
+                <strong>Gradient Boosting：</strong> RMSE=99.26, R²=0.721<br>
+                <strong>Linear Regression：</strong> RMSE=159.17, R²=0.282（无效）<br>
+                需求关系高度非线性，不能用简单线性公式替代。
+            </div></div>
+        </div>
+        <div class="card">
+            <h3><span class="ico"></span> 特征重要性排序</h3>
+            <img class="static-img" src="/reports/feature_importance.png" style="max-width:100%;" alt="特征重要性">
+            <div class="static-wrap"><div class="caption">
+                <strong>排名：</strong> hr (60.6%) &gt; atemp (8.6%) &gt; temp (8.2%) &gt; yr (6.9%) &gt; workingday (5.7%)<br>
+                <strong>结论：</strong> "小时"单独解释 60.6% 的需求变异。前 5 特征累计 89.0%。
+            </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">七 · 综合业务建议</div>
+    <div class="card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.82rem;line-height:1.7">
+            <div>
+                <strong style="color:var(--accent)">P0 · 高峰调车</strong><br>
+                早 7:30 / 晚 16:30 前将车从低需求站调至写字楼/地铁站
+            </div>
+            <div>
+                <strong style="color:var(--accent)">P1 · 雨天运营</strong><br>
+                小雨(-45%)推"雨天半价"，大雨(-64%)推"会员免单"
+            </div>
+            <div>
+                <strong style="color:var(--accent)">P1 · 用户分层</strong><br>
+                注册用户推月卡锁定 LTV · 临时用户周末景区营销
+            </div>
+            <div>
+                <strong style="color:var(--accent)">P2 · 春季唤醒</strong><br>
+                春季(日均 2,604)是明显短板，价格促销+骑行节提振需求
+            </div>
+            <div>
+                <strong style="color:var(--accent)">P2 · 车队扩容</strong><br>
+                年增长 64% 需要相应扩车队，避免供不应求损伤体验
+            </div>
+            <div>
+                <strong style="color:var(--accent)">P3 · ML 部署</strong><br>
+                部署 RF 预测模型到运营系统，按小时+站点粒度预测需求
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

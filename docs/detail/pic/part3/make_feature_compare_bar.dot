@@ -1,0 +1,19 @@
+digraph make_feature_compare {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_feature_compare_bar()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    data [label="10 特征 + 双模型重要性:\n基础 (蓝):\n  hr=0.6059 头牌\n  cnt_kalman_trend=0\n增强 (绿):\n  hr=0.5350 头牌\n  cnt_kalman_trend=0.3046 新晋", fillcolor="#FCE7F3"];
+
+    bar [label="Bar(chart_id='bar_feature_compare')\n.add_xaxis(features)\n.add_yaxis('基础模型', base, color=蓝)\n.add_yaxis('增强模型', enhanced, color=绿)\n.reversal_axis()", fillcolor="#DBEAFE"];
+
+    opts [label="xaxis: max_=0.7\n  yaxis: font_size=11\ntooltip: shadow\nlegend.pos_bottom='0%'", fillcolor="#FCE7F3"];
+
+    grid [label="json.loads(opts)\n→ grid: 同样 left=22% right=12%\n→ meta['options'] = json.dumps", fillcolor="#FCE7F3"];
+
+    end [label="return meta", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> data -> bar -> opts -> grid -> end;
+}

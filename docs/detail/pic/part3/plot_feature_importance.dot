@@ -1,0 +1,27 @@
+digraph plot_imp {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="importance_df, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, ax = plt.subplots\n(12, 6)", fillcolor="#DBEAFE"];
+
+    colors [label="colors = \n  viridis(np.linspace(0,1,N))", fillcolor="#FCE7F3"];
+
+    bar [label="ax.barh(\n  importance_df['feature'],\n  importance_df['importance'],\n  color=colors, alpha=0.8\n)", fillcolor="#DBEAFE"];
+
+    inv [label="ax.invert_yaxis()", fillcolor="#DBEAFE"];
+
+    label [label="xlabel('重要性')\nylabel('特征')\ntitle('特征重要性排序')", fillcolor="#FCE7F3"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig;
+    fig -> colors -> bar -> inv -> label -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

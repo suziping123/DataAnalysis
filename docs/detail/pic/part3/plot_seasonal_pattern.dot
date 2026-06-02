@@ -1,0 +1,29 @@
+digraph plot_seasonal {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, ax = plt.subplots\n(12, 6)", fillcolor="#DBEAFE"];
+    group [label="df.groupby('season')\n.agg(['mean','std'])", fillcolor="#DBEAFE"];
+
+    map_names [label="season 1-4 → \n[春,夏,秋,冬]", fillcolor="#FCE7F3"];
+
+    colors [label="colors = [\n  '#A7F3D0', '#FDE68A',\n  '#FCA5A5', '#93C5FD'\n] (春绿/夏黄/秋红/冬蓝)", fillcolor="#FCE7F3"];
+
+    bar [label="ax.bar(season_name,\n  mean, yerr=std,\n  color=colors)", fillcolor="#DBEAFE"];
+
+    label [label="set_xlabel('季节')\nset_ylabel('平均租赁量')", fillcolor="#FCE7F3"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig -> group -> map_names;
+    map_names -> colors;
+    colors -> bar -> label -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

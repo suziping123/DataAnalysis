@@ -1,0 +1,21 @@
+digraph make_model_bar {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_model_bar()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    data [label="硬编码实测数据:\n  models = [RF, RF+Kalman, GB, LR]\n  rmse = [72.05, 53.32, 99.26, 159.17]\n  r2 = [0.8529, 0.9195, 0.7209, 0.2822]", fillcolor="#FCE7F3"];
+
+    bar [label="Bar(chart_id='bar_model',\n  width=550px, height=420px)\n.add_xaxis(models)\n.add_yaxis('RMSE', rmse,\n  color='#5E6AD2')", fillcolor="#DBEAFE"];
+
+    extend [label=".extend_axis(\n  yaxis=AxisOpts(\n    name='R²', position='right',\n    min_=0, max_=1\n  )\n)", fillcolor="#FCE7F3"];
+
+    line [label="Line().add_xaxis(models)\n  .add_yaxis('R²', r2,\n  yaxis_index=1, color=red,\n  symbol='circle', size=10)", fillcolor="#DBEAFE"];
+
+    overlap [label="c.overlap(line)\n→ 柱+线 双 Y 轴", fillcolor="#FCE7F3"];
+
+    end [label="return _chart_meta(c)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> data -> bar -> extend -> line -> overlap -> end;
+}

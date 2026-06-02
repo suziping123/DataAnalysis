@@ -1,0 +1,21 @@
+digraph make_feature_bar {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_feature_bar()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    data [label="12 特征 + 重要性 (硬编码)\nhr=0.6059 头牌\natemp=0.0860\ntemp=0.0816 ...", fillcolor="#FCE7F3"];
+
+    bar [label="Bar(chart_id='bar_feature',\n  width=650px, height=460px)\n.add_xaxis(features)\n.add_yaxis('重要性', importance,\n  label=百分比 JsCode,\n  color=JS 12 渐变蓝色函数)", fillcolor="#DBEAFE"];
+
+    reverse [label=".reversal_axis()\n→ 横向条形", fillcolor="#DBEAFE"];
+
+    opts [label="xaxis: max_=0.7, name='重要性'\n  yaxis: font_size=11\ntooltip: shadow\nlegend: 隐藏", fillcolor="#FCE7F3"];
+
+    grid [label="json.loads(opts)\n→ grid: left=22%, right=12%\n  top=10%, bottom=10%\n→ 重新序列化", fillcolor="#FCE7F3"];
+
+    end [label="return meta", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> data -> bar -> reverse -> opts -> grid -> end;
+}

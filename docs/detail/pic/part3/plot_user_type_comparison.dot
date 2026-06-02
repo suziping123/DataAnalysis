@@ -1,0 +1,30 @@
+digraph plot_user_type {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, axes = plt.subplots\n(1, 2, figsize=(14,6))", fillcolor="#DBEAFE"];
+
+    pie [label="axes[0]: 饼图\ncasual/registered 总量\nautopct='%1.1f%%'", fillcolor="#DBEAFE"];
+
+    has_hr [label="'hr' in df ?", shape=diamond, fillcolor="#FEF9C3"];
+
+    line [label="axes[1]: 双折线\n按 hr 对比两类型\n蓝=casual, 绿=registered", fillcolor="#DBEAFE"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig;
+    fig -> pie;
+    fig -> has_hr;
+    has_hr -> line [label="是"];
+    has_hr -> save_decide [label="否", style=dashed];
+    line -> save_decide;
+    pie -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

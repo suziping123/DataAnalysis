@@ -1,0 +1,25 @@
+digraph evaluate {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="X_test, y_test", shape=ellipse, fillcolor="#FEF3C7"];
+
+    pred [label="y_pred = self.predict(X_test)", fillcolor="#DBEAFE"];
+
+    rmse [label="rmse = sqrt(\n  mean_squared_error(\n    y_test, y_pred\n  )\n)", fillcolor="#DBEAFE"];
+
+    mae [label="mae = \n  mean_absolute_error(\n    y_test, y_pred\n  )", fillcolor="#DBEAFE"];
+
+    r2 [label="r2 = r2_score(y_test, y_pred)", fillcolor="#DBEAFE"];
+
+    dict [label="metrics = {\n  'rmse': ...,\n  'mae': ...,\n  'r2': ...\n}", fillcolor="#FCE7F3"];
+
+    end [label="return metrics (Dict)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> pred;
+    pred -> rmse -> dict;
+    pred -> mae -> dict;
+    pred -> r2 -> dict;
+    dict -> end;
+}

@@ -1,0 +1,14 @@
+digraph main {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    start [label="程序入口\n__main__", shape=ellipse, fillcolor="#86EFAC"];
+    main_call [label="调用 main()"];
+    print_call [label="print(\"Hello from\nbike-share-analysis!\")"];
+    end_node [label="程序结束", shape=ellipse, fillcolor="#FCA5A5"];
+
+    start -> main_call;
+    main_call -> print_call;
+    print_call -> end_node;
+}

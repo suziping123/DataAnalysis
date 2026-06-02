@@ -1,0 +1,22 @@
+digraph demo_kalman {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    start [label="main()", shape=ellipse, fillcolor="#86EFAC"];
+    load [label="1. 加载 hour.csv"];
+    split [label="2. 时序 8:1:1 划分"];
+    prep_base [label="3. 准备 12 特征\nprepare_features"];
+    train_base [label="4. 训练基础 RF\n12 特征 → 评估", fillcolor="#A7F3D0"];
+    add_kalman [label="5. add_kalman_feature\nQ=10, R=50² → cnt_kalman_trend", fillcolor="#FDE68A"];
+    train_enh [label="6. 训练增强 RF\n13 特征 → 评估", fillcolor="#A7F3D0"];
+    compare [label="7. 性能对比\nRMSE↓26%, R²↑45%", fillcolor="#86EFAC"];
+    importance [label="8. 增强模型特征\n重要性 Top 10"];
+    end_node [label="演示完成", shape=ellipse, fillcolor="#FCA5A5"];
+
+    start -> load -> split -> prep_base -> train_base;
+    train_base -> add_kalman;
+    add_kalman -> train_enh;
+    train_enh -> compare;
+    compare -> importance -> end_node;
+}

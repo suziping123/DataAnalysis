@@ -1,0 +1,21 @@
+digraph plot_hourly {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, ax = plt.subplots\n(12, 6)", fillcolor="#DBEAFE"];
+    group [label="df.groupby('hr').agg(\n  mean, std).reset_index()", fillcolor="#DBEAFE"];
+    line [label="ax.plot(hr, mean)\nmarker='o', lw=2", fillcolor="#DBEAFE"];
+    fill [label="ax.fill_between(\n  mean ± std, alpha=0.3\n)", fillcolor="#DBEAFE"];
+    label [label="set_xlabel('小时')\nset_ylabel('平均租赁量')\nset_title(...)", fillcolor="#FCE7F3"];
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig -> group -> line -> fill -> label -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

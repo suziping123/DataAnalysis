@@ -1,0 +1,23 @@
+digraph detect_anomalies {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, threshold=3.0", shape=ellipse, fillcolor="#FEF3C7"];
+    copy [label="df.copy()", fillcolor="#DBEAFE"];
+    std [label="std = df['cnt'].std()", fillcolor="#DBEAFE"];
+
+    zero [label="std == 0 ?", shape=diamond, fillcolor="#FEF9C3"];
+    safe [label="is_anomaly = False\n直接返回", fillcolor="#FCE7F3"];
+
+    z [label="|z| = |cnt - mean| / std", fillcolor="#DBEAFE"];
+    flag [label="df['is_anomaly'] = |z| > threshold", fillcolor="#DBEAFE"];
+
+    end [label="return df", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> copy -> std -> zero;
+    zero -> safe [label="是"];
+    zero -> z [label="否"];
+    z -> flag -> end;
+    safe -> end [style=dashed, color="#9CA3AF"];
+}

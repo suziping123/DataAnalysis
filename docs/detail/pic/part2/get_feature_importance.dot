@@ -1,0 +1,33 @@
+digraph get_feature_importance {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="self.model, \nself.feature_names", shape=ellipse, fillcolor="#FEF3C7"];
+
+    check1 [label="model is None ?", shape=diamond, fillcolor="#FEF9C3"];
+    err1 [label="raise ValueError\n'not trained'", shape=octagon, fillcolor="#FECACA"];
+
+    check2 [label="hasattr\nfeature_importances_?", shape=diamond, fillcolor="#FEF9C3"];
+    fi [label="imp = \n  model.feature_importances_", fillcolor="#DBEAFE"];
+
+    check3 [label="hasattr coef_?", shape=diamond, fillcolor="#FEF9C3"];
+    co [label="imp = |model.coef_|", fillcolor="#DBEAFE"];
+
+    err2 [label="raise ValueError\n'no importance'", shape=octagon, fillcolor="#FECACA"];
+
+    df [label="DataFrame([feature, imp])\n.sort_values(imp, ascending=False)", fillcolor="#FCE7F3"];
+
+    end [label="return importance_df", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> check1;
+    check1 -> err1 [label="是"];
+    check1 -> check2 [label="否"];
+    check2 -> fi [label="是"];
+    check2 -> check3 [label="否"];
+    check3 -> co [label="是"];
+    check3 -> err2 [label="否"];
+    fi -> df;
+    co -> df;
+    df -> end;
+}

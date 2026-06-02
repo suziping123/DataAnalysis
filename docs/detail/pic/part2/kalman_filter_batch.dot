@@ -1,0 +1,26 @@
+digraph kalman_filter_batch {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="measurements (np.ndarray)", shape=ellipse, fillcolor="#FEF3C7"];
+
+    init [label="estimates = \n  np.zeros_like(measurements)", fillcolor="#DBEAFE"];
+
+    loop [label="for i, z in enumerate(measurements)", shape=ellipse, fillcolor="#FEF9C3"];
+
+    call [label="estimates[i] = self.filter(z)\n(状态在 self 内累积)", fillcolor="#DBEAFE"];
+
+    end_loop [label="循环结束", shape=ellipse, fillcolor="#FEF9C3"];
+
+    end [label="return estimates (同形状数组)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> init -> loop;
+    loop -> call [label="每次"];
+    call -> loop [label="下一次"];
+    loop -> end_loop [label="耗尽"];
+    end_loop -> end;
+
+    note [label="注意: self.posterior_estimate\n在循环中持续更新，\n下一次输入会用到上次输出", shape=note, fillcolor="#FEF3C7", style="rounded"];
+    call -> note [style=dotted, color="#9CA3AF"];
+}

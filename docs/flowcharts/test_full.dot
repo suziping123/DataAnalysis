@@ -1,0 +1,21 @@
+digraph test_full {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    start [label="脚本入口", shape=ellipse, fillcolor="#86EFAC"];
+    t1 [label="测试 1: 模块导入\nBikeShareDataLoader/Analyzer/Predictor/Visualizer", fillcolor="#A7F3D0"];
+    t2 [label="测试 2: 数据加载\nload_all() → (17379,17) & (731,16)", fillcolor="#A7F3D0"];
+    t3 [label="测试 3: 特征解码\ndecode_features() → 8 新列", fillcolor="#A7F3D0"];
+    t4 [label="测试 4: 分析器\ntime/weather/user 3 类分析", fillcolor="#A7F3D0"];
+    fail [label="sys.exit(1)", shape=ellipse, fillcolor="#FCA5A5"];
+    ok [label="所有测试通过 🎉", shape=ellipse, fillcolor="#86EFAC"];
+
+    start -> t1;
+    t1 -> fail [label="失败", style=dashed];
+    t1 -> t2 [label="成功"];
+    t2 -> fail [label="失败", style=dashed];
+    t2 -> t3 [label="成功"];
+    t3 -> t4;
+    t4 -> ok;
+}

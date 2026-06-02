@@ -1,0 +1,34 @@
+digraph api_predict {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="POST /api/predict\nbody = JSON 12 特征", shape=ellipse, fillcolor="#FEF3C7"];
+
+    parse [label="data = request.get_json()", fillcolor="#DBEAFE"];
+
+    feat [label="features = \n  [season, yr, mnth, holiday,\n   weekday, workingday, weathersit,\n   temp, atemp, hum, windspeed, hr]", fillcolor="#FCE7F3"];
+
+    try_n [label="try:", fillcolor="#DBEAFE"];
+
+    row [label="row = [data.get(f, 0) for f in features]", fillcolor="#DBEAFE"];
+
+    scale [label="row_scaled = \n  scaler.transform([row])", fillcolor="#DBEAFE"];
+
+    pred [label="pred = model.predict(\n  row_scaled)[0]", fillcolor="#DBEAFE"];
+
+    nan_check [label="np.isnan(pred)?", shape=diamond, fillcolor="#FEF9C3"];
+    err_nan [label="return 400 {prediction: None, error}", shape=octagon, fillcolor="#FECACA"];
+
+    int_n [label="pred_int = max(0, \n  int(round(pred)))", fillcolor="#DBEAFE"];
+
+    ok [label="return 200 {prediction: pred_int, status: 'ok'}", shape=ellipse, fillcolor="#D1FAE5"];
+
+    except_n [label="except Exception as e:\n  return 400 {prediction: None, error: str(e)}", shape=octagon, fillcolor="#FECACA"];
+
+    start -> parse -> feat -> try_n -> row -> scale -> pred -> nan_check;
+    nan_check -> err_nan [label="是"];
+    nan_check -> int_n [label="否"];
+    int_n -> ok;
+    {parse, feat, try_n, row, scale, pred, nan_check, int_n} -> except_n [style=dashed, color="#9CA3AF", label="异常时"];
+}

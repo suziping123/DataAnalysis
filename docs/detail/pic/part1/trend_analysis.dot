@@ -1,0 +1,20 @@
+digraph trend {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, date_col='dteday'", shape=ellipse, fillcolor="#FEF3C7"];
+    sort [label="sort_values(date_col)\n.copy()", fillcolor="#DBEAFE"];
+
+    has_hr [label="'hr' in df ?", shape=diamond, fillcolor="#FEF9C3"];
+
+    ma7 [label="df['cnt'].rolling(7).mean()\n→ 'cnt_7d_ma' 列", fillcolor="#DBEAFE"];
+
+    pct [label="df['cnt'].pct_change()\n→ 'cnt_pct_change' 列", fillcolor="#DBEAFE"];
+
+    end [label="df_sorted (DataFrame)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> sort -> has_hr;
+    has_hr -> ma7 [label="是/否都执行"];
+    ma7 -> pct -> end;
+}

@@ -1,0 +1,26 @@
+digraph plot_daily {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, ax = plt.subplots\n(12, 6)", fillcolor="#DBEAFE"];
+
+    group [label="df.groupby('weekday')\n.agg(['mean','std'])", fillcolor="#DBEAFE"];
+
+    map_names [label="weekday 0-6 → \n[周日,周一,周二,周三,\n周四,周五,周六]", fillcolor="#FCE7F3"];
+
+    bar [label="ax.bar(weekday_name,\n  mean, yerr=std,\n  capsize=5, alpha=0.7)", fillcolor="#DBEAFE"];
+
+    label [label="set_xlabel('星期')\nset_ylabel('平均租赁量')", fillcolor="#FCE7F3"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig -> group -> map_names -> bar -> label -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

@@ -1,0 +1,31 @@
+digraph feature_combo {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, train_ratio=0.8", shape=ellipse, fillcolor="#FEF3C7"];
+
+    split [label="BikeShareDataLoader\n.split_time_series()\n→ train/val/test", fillcolor="#DBEAFE"];
+
+    build_combos [label="定义 4 种特征组合\n全部(12) / 仅时间(7)\n仅天气(5) / Top5(5)", fillcolor="#FCE7F3"];
+
+    loop_start [label="for name, features in combos", shape=ellipse, fillcolor="#FEF9C3"];
+
+    select [label="提取 selected 特征\navailable = f in df.columns", fillcolor="#DBEAFE"];
+
+    prep [label="X_tr / y_tr / X_te / y_te", fillcolor="#DBEAFE"];
+
+    scaler [label="StandardScaler\n.fit_transform(X_tr)\n.transform(X_te)", fillcolor="#DBEAFE"];
+
+    model [label="RandomForestRegressor\n(n_estimators=100)\n.fit + predict", fillcolor="#DBEAFE"];
+
+    metric [label="计算 RMSE/MAE/R²\n→ results.append({...})", fillcolor="#DBEAFE"];
+
+    loop_end [label="全部 4 组完成", shape=ellipse, fillcolor="#FEF9C3"];
+
+    end [label="return pd.DataFrame(results)\n4 行 × 5 列对比", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> split -> build_combos -> loop_start;
+    loop_start -> select -> prep -> scaler -> model -> metric -> loop_end;
+    loop_end -> end;
+}

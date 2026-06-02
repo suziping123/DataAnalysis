@@ -1,0 +1,19 @@
+digraph make_season {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_season_trend()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    map_n [label="season_map = \n  {1:春, 2:夏, 3:秋, 4:冬}\n\nday_df['season_name'] = \n  day_df['season'].map(...)", fillcolor="#DBEAFE"];
+
+    grp [label="groupby('season_name')['cnt']\n  .mean().round(0)", fillcolor="#DBEAFE"];
+
+    bar [label="Bar(chart_id='bar_season',\n  width=550px, height=380px)\n.add_xaxis(['春','夏','秋','冬'])\n.add_yaxis('日均租赁量', vals)", fillcolor="#DBEAFE"];
+
+    inject [label="json.loads(opts)\n→ series[0].itemStyle.color = \n  JS function 4 色数组\n  (春绿/夏黄/秋红/冬蓝)\n→ barWidth = 60", fillcolor="#FCE7F3"];
+
+    end [label="return meta (含注入色)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> map_n -> grp -> bar -> inject -> end;
+}

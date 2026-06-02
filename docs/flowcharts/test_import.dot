@@ -1,0 +1,15 @@
+digraph test_import {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    start [label="脚本入口", shape=ellipse, fillcolor="#86EFAC"];
+    setup [label="项目根 + sys.path"];
+    t1 [label="导入 BikeShareDataLoader", fillcolor="#A7F3D0"];
+    t2 [label="导入 Analyzer, Predictor", fillcolor="#A7F3D0"];
+    t3 [label="导入 Visualizer", fillcolor="#A7F3D0"];
+    end_node [label="导入测试完成", shape=ellipse, fillcolor="#FCA5A5"];
+
+    start -> setup;
+    setup -> t1 -> t2 -> t3 -> end_node;
+}

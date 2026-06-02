@@ -1,0 +1,19 @@
+digraph make_weather_box {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_weather_box()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    names [label="weather_names = \n  {1:晴朗, 2:薄雾, 3:小雪, 4:大雨}", fillcolor="#FCE7F3"];
+
+    loop [label="for ws_id in [1,2,3,4]:\n  sub = hour_df[weathersit==ws_id]\n  sample_n = min(800, len)\n  box_data[name] = \n    sub.cnt.sample(800).tolist()", fillcolor="#DBEAFE"];
+
+    boxplot [label="Boxplot(\n  chart_id='box_weather',\n  width=700px, height=400px\n)\n\n.add_xaxis(names)\n.add_yaxis('',\n  boxplot.prepare_data([...]))", fillcolor="#DBEAFE"];
+
+    opts [label="title='天气状况-租赁量分布'\nyaxis.name='租赁量'\ntooltip.trigger='axis'", fillcolor="#FCE7F3"];
+
+    end [label="return _chart_meta(c)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> names -> loop -> boxplot -> opts -> end;
+}

@@ -1,0 +1,67 @@
+digraph app {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    startup [label="启动\nloader.load_all()\ninit_model()\ninit_cache()", shape=ellipse, fillcolor="#86EFAC"];
+
+    subgraph cluster_charts {
+        label="make_xxx() 12 个图表工厂";
+        style="rounded,filled";
+        fillcolor="#F0F9FF";
+        c1 [label="make_heatmap"];
+        c2 [label="make_hourly_line"];
+        c3 [label="make_season_trend"];
+        c4 [label="make_user_pie"];
+        c5 [label="make_year_bar"];
+        c6 [label="make_weather_scatter"];
+        c7 [label="make_hum_scatter"];
+        c8 [label="make_weather_box"];
+        c9 [label="make_model_bar"];
+        c10 [label="make_feature_bar"];
+        c11 [label="make_feature_compare_bar"];
+        c12 [label="make_prediction_compare_scatter"];
+    }
+
+    subgraph cluster_routes {
+        label="9 个路由";
+        style="rounded,filled";
+        fillcolor="#FEF3C7";
+        r_overview [label="/  /overview"];
+        r_time [label="/time"];
+        r_weather [label="/weather"];
+        r_user [label="/user_season"];
+        r_compare [label="/compare"];
+        r_predict [label="/predict"];
+        r_report [label="/report"];
+        r_plot [label="/model_comparison_plot"];
+        r_api [label="/api/predict", fillcolor="#FCA5A5"];
+    }
+
+    startup -> c1 [style=dashed];
+    startup -> c2 [style=dashed];
+    startup -> c3 [style=dashed];
+    startup -> c4 [style=dashed];
+    startup -> c5 [style=dashed];
+    startup -> c6 [style=dashed];
+    startup -> c7 [style=dashed];
+    startup -> c8 [style=dashed];
+    startup -> c9 [style=dashed];
+    startup -> c10 [style=dashed];
+    startup -> c11 [style=dashed];
+    startup -> c12 [style=dashed];
+
+    c1 -> r_time;
+    c2 -> r_time;
+    c3 -> r_overview;
+    c3 -> r_user;
+    c4 -> r_user;
+    c5 -> r_overview;
+    c6 -> r_weather;
+    c7 -> r_weather;
+    c8 -> r_weather;
+    c9 -> r_compare;
+    c10 -> r_compare;
+    c11 -> r_compare;
+    c12 -> r_compare;
+}

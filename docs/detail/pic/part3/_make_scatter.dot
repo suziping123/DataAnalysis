@@ -1,0 +1,24 @@
+digraph make_scatter {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="x_series, y_series,\ntitle, x_name, color, chart_id", shape=ellipse, fillcolor="#FEF3C7"];
+
+    sample [label="df = pd.DataFrame(\n  {'x':..., 'y':...}\n).sample(\n  n=min(SAMPLE_N, len),\n  random_state=42\n)", fillcolor="#DBEAFE"];
+
+    pair [label="data_pair = [\n  [float(x), float(y)]\n  for _, r in df.iterrows()\n]", fillcolor="#DBEAFE"];
+
+    scatter [label="Scatter(init_opts=\n  chart_id=id,\n  width=600px, height=340px\n)\n.add_yaxis(name, data_pair,\n  symbol_size=5,\n  color=color, opacity=0.5)", fillcolor="#DBEAFE"];
+
+    title_n [label="title=params.title\npos_left='center'\nfont_size=13", fillcolor="#FCE7F3"];
+
+    axes [label="xaxis: name=x_name\nyaxis: name='租赁量'", fillcolor="#FCE7F3"];
+
+    zoom [label="datazoom: \n  inside + slider", fillcolor="#FCE7F3"];
+
+    end [label="return _chart_meta(c)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> sample -> pair -> scatter;
+    scatter -> title_n -> axes -> zoom -> end;
+}

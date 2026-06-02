@@ -1,0 +1,25 @@
+digraph prepare_features {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df", shape=ellipse, fillcolor="#FEF3C7"];
+    copy [label="df.copy()", fillcolor="#DBEAFE"];
+
+    base [label="base_features = [\n  season, yr, mnth, holiday,\n  weekday, workingday, weathersit,\n  temp, atemp, hum, windspeed\n]", fillcolor="#FCE7F3"];
+
+    has_hr [label="'hr' in df ?", shape=diamond, fillcolor="#FEF9C3"];
+    add_hr [label="base_features\n.append('hr')", fillcolor="#DBEAFE"];
+
+    avail [label="available_features = \n[f for f in base if f in df]", fillcolor="#DBEAFE"];
+
+    x [label="X = df[available].copy()", fillcolor="#DBEAFE"];
+
+    end [label="return X, features\n(Tuple)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> copy -> base -> has_hr;
+    has_hr -> add_hr [label="是"];
+    has_hr -> avail [label="否", style=dashed];
+    add_hr -> avail;
+    avail -> x -> end;
+}

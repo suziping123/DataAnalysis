@@ -1,0 +1,21 @@
+digraph predict {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="X", shape=ellipse, fillcolor="#FEF3C7"];
+
+    check [label="self.model is None ?", shape=diamond, fillcolor="#FEF9C3"];
+    err [label="raise ValueError\n'Model not trained yet!'", shape=octagon, fillcolor="#FECACA"];
+
+    scale [label="X_scaled = \nself.scaler.transform(X)", fillcolor="#DBEAFE"];
+
+    infer [label="self.model.predict(X_scaled)", fillcolor="#DBEAFE"];
+
+    end [label="return y_pred (np.ndarray)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> check;
+    check -> err [label="是", style=dashed, color="#DC2626"];
+    check -> scale [label="否"];
+    scale -> infer -> end;
+}

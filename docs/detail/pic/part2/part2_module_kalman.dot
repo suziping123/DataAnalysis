@@ -1,0 +1,30 @@
+digraph module_kalman {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    start [label="df, column='cnt'", shape=ellipse, fillcolor="#FEF3C7"];
+
+    subgraph cluster_kalman {
+        label="KalmanFilter1D (analysis.py:237-289)";
+        style="rounded,filled";
+        fillcolor="#F0F9FF";
+        fontname="Noto Sans CJK SC";
+
+        init [label="__init__\n设置 Q, R, 初始后验"];
+        step [label="filter(z)\n单步滤波 (5 步公式)"];
+        batch [label="filter_batch(arr)\n逐元素调用 filter"];
+        add [label="add_kalman_feature\n静态工厂: 排序+批量+新增列"];
+    }
+
+    end [label="df + 'cnt_kalman_trend' 列", shape=ellipse, fillcolor="#D1FAE5"];
+
+    init -> step [label="逐次调用"];
+    step -> batch [label="循环包装"];
+    start -> add;
+    add -> init [label="内部实例化", style=dashed];
+    add -> batch [label="调用", style=dashed];
+    step -> end;
+    batch -> end [style=dashed];
+    add -> end;
+}

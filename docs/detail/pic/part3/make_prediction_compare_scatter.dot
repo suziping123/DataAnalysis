@@ -1,0 +1,38 @@
+digraph make_pred_compare {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_prediction_compare_scatter()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    init_check [label="model/scaler 已加载 ?", shape=diamond, fillcolor="#FEF9C3"];
+    init_n [label="init_model()", fillcolor="#DBEAFE"];
+
+    sort [label="sort_values(['dteday','hr'])\n.reset_index()", fillcolor="#DBEAFE"];
+
+    split [label="loader.split_time_series\n(0.8, 0.1)", fillcolor="#DBEAFE"];
+
+    base_pred [label="y_pred_base = model.predict\n(scaler.transform(X_test_base))", fillcolor="#DBEAFE"];
+
+    kalman_n [label="kf = KalmanFilter1D(Q=1e-5, R=0.5²)\n\ntrain/test['cnt_kalman_trend']\n  = kf.filter_batch(cnt)", fillcolor="#DBEAFE"];
+
+    kalman_train [label="kalman_model = \n  RandomForestRegressor()\n.fit(X_train_kalman, y_train)\ny_pred_kalman = .predict(X_test_kalman)", fillcolor="#DBEAFE"];
+
+    sample [label="RandomState(42).choice(\n  len, size=min(100, len))", fillcolor="#DBEAFE"];
+
+    scatter [label="Scatter(chart_id=\n  'scatter_pred_compare',\n  width=500, height=380)\n.add_yaxis('基础模型', data_base, 蓝)\n.add_yaxis('增强模型', data_kalman, 绿)", fillcolor="#DBEAFE"];
+
+    inject [label="json.loads → 注入 line series\n  '完美预测' (红虚线)\n  [min,min]→[max,max]", fillcolor="#FCE7F3"];
+
+    end [label="return meta", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> init_check;
+    init_check -> init_n [label="否"];
+    init_check -> sort [label="是", style=dashed];
+    init_n -> sort;
+    sort -> split -> base_pred;
+    split -> kalman_n -> kalman_train;
+    base_pred -> sample;
+    kalman_train -> sample;
+    sample -> scatter -> inject -> end;
+}

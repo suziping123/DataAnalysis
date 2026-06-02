@@ -1,0 +1,60 @@
+digraph analysis {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    subgraph cluster_analyzer {
+        label="BikeShareAnalyzer";
+        style="rounded,filled";
+        fillcolor="#F0FDF4";
+        a_init [label="__init__()"];
+        a_time [label="time_pattern\n按 hr 聚合"];
+        a_weather [label="weather_impact\n分组+相关"];
+        a_user [label="user_type\n占比+分组"];
+        a_trend [label="trend\n7d MA + pct_change"];
+        a_anom [label="detect_anomalies\nZ-score"];
+        a_combo [label="feature_combo\n消融实验", fillcolor="#FDE68A"];
+        a_init -> a_time;
+        a_init -> a_weather;
+        a_init -> a_user;
+        a_init -> a_trend;
+        a_init -> a_anom;
+        a_init -> a_combo;
+    }
+
+    subgraph cluster_predictor {
+        label="BikeSharePredictor";
+        style="rounded,filled";
+        fillcolor="#FEF3C7";
+        p_init [label="__init__(model_type)"];
+        p_get [label="_get_model\nRF/GB/Linear"];
+        p_prep [label="prepare_features\n11+1 列"];
+        p_train [label="train\nScaler + fit"];
+        p_pred [label="predict\nScaler + predict"];
+        p_eval [label="evaluate\nRMSE/MAE/R²"];
+        p_imp [label="get_feature_importance"];
+        p_init -> p_get;
+        p_init -> p_prep;
+        p_prep -> p_train;
+        p_train -> p_pred;
+        p_train -> p_eval;
+        p_train -> p_imp;
+        p_pred -> p_eval;
+    }
+
+    subgraph cluster_kalman {
+        label="KalmanFilter1D";
+        style="rounded,filled";
+        fillcolor="#FCE7F3";
+        k_init [label="__init__(Q, R)"];
+        k_filter [label="filter(z)\n预测+校正"];
+        k_batch [label="filter_batch\n逐点调用"];
+        k_add [label="add_kalman_feature\n生成趋势列", fillcolor="#FDE68A"];
+        k_init -> k_filter;
+        k_filter -> k_batch;
+        k_batch -> k_add;
+    }
+
+    p_prep -> a_combo [style=dashed, label="split_time_series"];
+    k_add -> p_train [style=dashed, label="新特征列"];
+}

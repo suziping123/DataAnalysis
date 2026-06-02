@@ -1,0 +1,13 @@
+digraph time_pattern {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, time_col='hr'", shape=ellipse, fillcolor="#FEF3C7"];
+    group [label="df.groupby(time_col)\n聚合 cnt 5 统计量\n+ casual/registered 均值", fillcolor="#DBEAFE"];
+    rename [label="扁平化列名\n→ total_mean/median/std/min/max\n+ casual_mean/registered_mean", fillcolor="#DBEAFE"];
+    round [label=".round(2)", fillcolor="#DBEAFE"];
+    end [label="agg_df (DataFrame)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> group -> rename -> round -> end;
+}

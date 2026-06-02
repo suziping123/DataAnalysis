@@ -1,0 +1,146 @@
+
+class BikeShareAnalyzer:
+    def __init__(self):
+        pass
+
+    @staticmethod
+    def time_pattern_analysis(df: pd.DataFrame,
+                            time_col: str = 'hr') -> pd.DataFrame:
+        agg_df = df.groupby(time_col).agg({
+            'cnt': ['mean', 'median', 'std', 'min', 'max'],
+            'casual': 'mean',
+            'registered': 'mean'
+        }).round(2)
+        agg_df.columns = ['total_mean', 'total_median', 
+                      'total_std', 'total_min', 'total_max',
+                      'casual_mean', 'registered_mean']
+        return agg_df
+
+    @staticmethod
+    def weather_impact_analysis(df: pd.DataFrame) -> Dict:
+        results = {}
+
+        weather_stats = df.groupby('weathersit').agg({
+            'cnt': ['mean', 'std']
+        })
+        results['weather_stats'] = weather_stats
+
+        temp_corr = df[['temp', 'atemp', 'hum', 'windspeed',
+                       'cnt', 'casual', 'registered']].corr()
+        results['correlations'] = temp_corr
+
+        return results
+
+    @staticmethod
+    def user_type_analysis(df: pd.DataFrame) -> Dict:
+        results = {}
+
+        results['total_stats'] = {
+            'casual_total': df['casual'].sum(),
+            'registered_total': df['registered'].sum(),
+            'casual_ratio': df['casual'].sum() / df['cnt'].sum() if df['cnt'].sum() != 0 else 0.0,
+            'registered_ratio': df['registered'].sum() / df['cnt'].sum() if df['cnt'].sum() != 0 else 0.0
+        }
+
+        results['by_workingday'] = df.groupby('workingday').agg({
+            'casual': 'mean',
+            'registered': 'mean'
+        })
+
+        if 'season' in df.columns:
+            results['by_season'] = df.groupby('season').agg({
+                'casual': 'mean',
+                'registered': 'mean'
+            })
+
+        return results
+
+    @staticmethod
+    def trend_analysis(df: pd.DataFrame,
+                        date_col: str = 'dteday') -> pd.DataFrame:
+        df_sorted = df.sort_values(date_col).copy()
+
+        if 'hr' in df_sorted.columns:
+            df_sorted['cnt_7d_ma'] = df_sorted['cnt'].rolling(window=7).mean()
+        else:
+            df_sorted['cnt_7d_ma'] = df_sorted['cnt'].rolling(window=7).mean()
+
+        df_sorted['cnt_pct_change'] = df_sorted['cnt'].pct_change()
+
+        return df_sorted
+
+    @staticmethod
+    def detect_anomalies(df: pd.DataFrame,
+                          threshold: float = 3.0) -> pd.DataFrame:
+        df = df.copy()
+        std = df['cnt'].std()
+        if std == 0:
+            df['is_anomaly'] = False
+            return df
+        z_scores = np.abs((df['cnt'] - df['cnt'].mean()) / std)
+        df['is_anomaly'] = z_scores > threshold
+        return df
+
+    @staticmethod
+    def feature_combination_comparison(
+        df: pd.DataFrame,
+        train_ratio: float = 0.8,
+        validation_ratio: float = 0.1
+    ) -> pd.DataFrame:
+        from src.data_loader import BikeShareDataLoader
+
+        train_df, val_df, test_df = BikeShareDataLoader.split_time_series(
+            df, train_ratio=train_ratio, validation_ratio=validation_ratio
+        )
+
+        time_features = ['season', 'yr', 'mnth', 'holiday',
+                        'weekday', 'workingday']
+        if 'hr' in df.columns:
+            time_features.append('hr')
+
+        combos = {
+            '全部特征(12个)': None,
+            '仅时间特征(7个)': time_features,
+            '仅天气特征(5个)': ['temp', 'atemp', 'hum', 'windspeed',
+                        'weathersit'],
+            'Top5重要性(5个)': ['hr', 'atemp', 'temp', 'yr', 'workingday'],
+        }
+
+        results = []
+        for name, features in combos.items():
+            from sklearn.ensemble import RandomForestRegressor
+            from sklearn.preprocessing import StandardScaler
+            from sklearn.metrics import mean_squared_error, r2_score, mean_absolute_error
+
+            all_features = ['season', 'yr', 'mnth', 'holiday', 'weekday',
+                            'workingday', 'weathersit', 'temp', 'atemp', 'hum',
+                            'windspeed']
+            if 'hr' in df.columns:
+                all_features.append('hr')
+
+            selected = features if features is not None else all_features
+            available = [f for f in selected if f in df.columns]
+
+            X_tr = train_df[available].values
+            y_tr = train_df['cnt'].values
+            X_te = test_df[available].values
+            y_te = test_df['cnt'].values
+
+            scaler = StandardScaler()
+            X_tr_s = scaler.fit_transform(X_tr)
+            X_te_s = scaler.transform(X_te)
+
+            model = RandomForestRegressor(n_estimators=100, random_state=42)
+            model.fit(X_tr_s, y_tr)
+            y_pred = model.predict(X_te_s)
+
+            results.append({
+                '特征组合': name,
+                'RMSE': round(float(np.sqrt(mean_squared_error(y_te, y_pred))), 2),
+                'MAE': round(float(mean_absolute_error(y_te, y_pred)), 2),
+                'R²': round(float(r2_score(y_te, y_pred)), 4),
+                '特征数': len(available),
+            })
+
+        return pd.DataFrame(results)
+

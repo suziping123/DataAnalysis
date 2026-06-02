@@ -1,0 +1,27 @@
+digraph data_cleaner {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    init [label="__init__\n记录路径, report={}", fillcolor="#A7F3D0"];
+    run_all [label="run_all_checks()\n聚合 5 类检查", fillcolor="#FDE68A"];
+    chk_missing [label="check_missing\nisnull().sum()"];
+    chk_dup [label="check_duplicates\nduplicated().sum()"];
+    chk_range [label="check_value_range\n13 列值域检查"];
+    chk_cons [label="check_consistency\ncnt=casual+reg, holiday≠work"];
+    chk_outlier [label="check_outliers\nIQR + Z-score"];
+    clean_fn [label="clean()\ndrop_duplicates + dropna"];
+    save [label="save_cleaned()\n写 cleaned/*.csv"];
+    print_rpt [label="print_report()\n终端格式化输出", fillcolor="#FDE68A"];
+
+    init -> run_all;
+    run_all -> chk_missing;
+    run_all -> chk_dup;
+    run_all -> chk_range;
+    run_all -> chk_cons;
+    run_all -> chk_outlier;
+    chk_missing -> clean_fn [style=dotted];
+    chk_dup -> clean_fn [style=dotted];
+    clean_fn -> save;
+    run_all -> print_rpt;
+}

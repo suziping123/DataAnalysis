@@ -1,0 +1,46 @@
+digraph visualization {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    setup [label="setup_chinese_font()\nWin/Linux 双版字体配置", fillcolor="#A7F3D0"];
+    init_v [label="BikeShareVisualizer()\nsave_dir=reports/"];
+    sns_set [label="sns.set_style(\"whitegrid\")"];
+
+    p_hourly [label="plot_hourly_pattern\n折线+std 填充"];
+    p_daily [label="plot_daily_pattern\n柱状+误差"];
+    p_seasonal [label="plot_seasonal_pattern\n四季配色"];
+    p_weather [label="plot_weather_impact\n2×2 子图"];
+    p_user [label="plot_user_type_comparison\n饼图+折线"];
+    p_trend [label="plot_trend\n时间序列+7d MA"];
+    p_heatmap [label="plot_hour_weekday_heatmap\n7×24"];
+    p_corr [label="plot_correlation_heatmap\ncoolwarm"];
+    p_feat [label="plot_feature_importance\nviridis"];
+    p_perf [label="plot_model_performance\n散点+残差"];
+
+    save_fig [label="save_figure()\ntight_layout + bbox_inches", fillcolor="#FDE68A"];
+
+    setup -> init_v;
+    sns_set -> init_v;
+    init_v -> p_hourly;
+    init_v -> p_daily;
+    init_v -> p_seasonal;
+    init_v -> p_weather;
+    init_v -> p_user;
+    init_v -> p_trend;
+    init_v -> p_heatmap;
+    init_v -> p_corr;
+    init_v -> p_feat;
+    init_v -> p_perf;
+
+    p_hourly -> save_fig [style=dashed];
+    p_daily -> save_fig [style=dashed];
+    p_seasonal -> save_fig [style=dashed];
+    p_weather -> save_fig [style=dashed];
+    p_user -> save_fig [style=dashed];
+    p_trend -> save_fig [style=dashed];
+    p_heatmap -> save_fig [style=dashed];
+    p_corr -> save_fig [style=dashed];
+    p_feat -> save_fig [style=dashed];
+    p_perf -> save_fig [style=dashed];
+}

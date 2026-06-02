@@ -1,0 +1,30 @@
+digraph plot_trend {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df, date_col='dteday', save=True", shape=ellipse, fillcolor="#FEF3C7"];
+    font [label="setup_chinese_font()", fillcolor="#E5E7EB"];
+    fig [label="fig, ax = plt.subplots\n(14, 6)", fillcolor="#DBEAFE"];
+    sort [label="df.sort_values(date_col)\n.copy()", fillcolor="#DBEAFE"];
+
+    daily [label="ax.plot(dteday, cnt,\n  alpha=0.5, lw=0.5)", fillcolor="#DBEAFE"];
+
+    has7 [label="len(df) >= 7 ?", shape=diamond, fillcolor="#FEF9C3"];
+    ma [label="df['cnt_7d_ma'] = \n  rolling(7).mean()\n\nax.plot(..., color='red', lw=2)", fillcolor="#DBEAFE"];
+
+    label [label="xlabel('日期')\nylabel('租赁量')\ntitle('租赁量时间趋势')", fillcolor="#FCE7F3"];
+    fmt [label="fig.autofmt_xdate()", fillcolor="#FCE7F3"];
+
+    save_decide [label="save=True?", shape=diamond, fillcolor="#FEF9C3"];
+    save_n [label="self.save_figure()", fillcolor="#DBEAFE"];
+    end [label="return fig", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> font -> fig -> sort -> daily -> has7;
+    has7 -> ma [label="是"];
+    has7 -> label [label="否", style=dashed];
+    ma -> label -> fmt -> save_decide;
+    save_decide -> save_n [label="是"];
+    save_decide -> end [label="否", style=dashed];
+    save_n -> end;
+}

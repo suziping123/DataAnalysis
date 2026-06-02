@@ -1,0 +1,43 @@
+digraph generate_residual {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="generate_prediction_residual_plot_base64()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    init_check [label="model/scaler 加载 ?", shape=diamond, fillcolor="#FEF9C3"];
+    init_n [label="init_model()", fillcolor="#DBEAFE"];
+
+    sort [label="sort_values(['dteday','hr'])", fillcolor="#DBEAFE"];
+    split [label="loader.split_time_series", fillcolor="#DBEAFE"];
+
+    base_pred [label="y_pred_base = model.predict\n(scaler.transform(X_test_base))", fillcolor="#DBEAFE"];
+
+    kalman_n [label="kf = KalmanFilter1D\ntrain/test['cnt_kalman_trend']\n  = kf.filter_batch(cnt)", fillcolor="#DBEAFE"];
+
+    kalman_train [label="kalman_model = RF(100)\n.fit(X_train_kalman, y_train)\ny_pred_kalman = .predict", fillcolor="#DBEAFE"];
+
+    fig [label="fig, (ax1, ax2) = \n  plt.subplots(1,2,12,5)", fillcolor="#DBEAFE"];
+
+    scatter [label="ax1: 散点\ny_test vs y_pred_base (蓝)\ny_test vs y_pred_kalman (绿)\n+ 红虚 y=x 参考线", fillcolor="#DBEAFE"];
+
+    hist [label="ax2: 直方图\nresidual_base (蓝)\nresidual_kalman (绿)\ndensity=True, bins=30", fillcolor="#DBEAFE"];
+
+    encode [label="fig.tight_layout()\nbuf = io.BytesIO()\nfig.savefig(buf, dpi=100)\nimg = base64(buf.read())\nplt.close(fig)", fillcolor="#FCE7F3"];
+
+    end [label="return img_base64", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> init_check;
+    init_check -> init_n [label="否"];
+    init_check -> sort [label="是", style=dashed];
+    init_n -> sort;
+    sort -> split -> base_pred;
+    split -> kalman_n -> kalman_train;
+    base_pred -> fig;
+    kalman_train -> fig;
+    fig -> scatter;
+    fig -> hist;
+    scatter -> encode;
+    hist -> encode;
+    encode -> end;
+}

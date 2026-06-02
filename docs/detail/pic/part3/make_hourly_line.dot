@@ -1,0 +1,19 @@
+digraph make_hourly {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_hourly_line()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    agg [label="hour_df.groupby('hr').agg(\n  casual=('casual','mean'),\n  registered=('reg','mean'),\n  total=('cnt','mean')\n).round(0)", fillcolor="#DBEAFE"];
+
+    x [label="hrs = [f'{h}:00' for h in range(24)]", fillcolor="#FCE7F3"];
+
+    line [label="Line(chart_id='line_hourly',\n  width=720px, height=380px)\n\n.add_xaxis(hrs)\n.add_yaxis('临时用户', casual, smooth)\n.add_yaxis('注册用户', registered, smooth)\n.add_yaxis('总量', total, lw=3)", fillcolor="#DBEAFE"];
+
+    opts [label="xaxis.name='小时'\nyaxis.name='平均租赁量'\ntooltip.trigger='axis'\nlegend 右上方", fillcolor="#FCE7F3"];
+
+    end [label="return _chart_meta(c)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> agg -> x -> line -> opts -> end;
+}

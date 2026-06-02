@@ -1,0 +1,19 @@
+digraph weather_impact {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df", shape=ellipse, fillcolor="#FEF3C7"];
+
+    g1 [label="df.groupby('weathersit')\n聚合 cnt 的 mean + std", fillcolor="#DBEAFE"];
+    g2 [label="取 7 列 (temp,atemp,hum,\nwindspeed,cnt,casual,registered)", fillcolor="#DBEAFE"];
+    g3 [label=".corr() → 相关矩阵", fillcolor="#DBEAFE"];
+
+    dict [label="results = {\n  'weather_stats': ...,\n  'correlations': ...\n}", fillcolor="#FCE7F3"];
+
+    end [label="results (Dict)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> g1 -> dict;
+    start -> g2 -> g3 -> dict;
+    dict -> end;
+}

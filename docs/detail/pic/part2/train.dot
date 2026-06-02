@@ -1,0 +1,19 @@
+digraph train {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="X_train, y_train", shape=ellipse, fillcolor="#FEF3C7"];
+
+    factory [label="self.model = self._get_model()", fillcolor="#DBEAFE"];
+
+    names [label="self.feature_names = \nX_train.columns.tolist()", fillcolor="#DBEAFE"];
+
+    scale [label="X_train_scaled = \nself.scaler.fit_transform(X_train)", fillcolor="#DBEAFE"];
+
+    fit [label="self.model.fit(\n  X_train_scaled, y_train\n)", fillcolor="#DBEAFE"];
+
+    end [label="self.model 训练完成", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> factory -> names -> scale -> fit -> end;
+}

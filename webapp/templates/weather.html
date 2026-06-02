@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<script id="__charts_meta" type="application/json">{{ charts | tojson }}</script>
+
+<div class="insight">
+    <strong>核心结论</strong> &mdash;
+    大雨天需求<strong>下降 64%</strong>（205→74次/h）；温度与需求正相关 (r=<strong>+0.41</strong>)；
+    湿度负相关 (r=<strong>-0.32</strong>)；风速几乎无影响 (r=0.09)。
+    散点图数据为全量 17,379 条随机采样 800 点。
+</div>
+
+<div class="section">
+    <div class="section-title">天气与租赁量关系</div>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3><span class="ico"></span> 温度 vs 租赁量 &mdash; 底部滑块缩放</h3>
+            <div class="chart-wrap"><div id="{{ charts['temp']['id'] }}" style="width:600px;height:340px;"></div></div>
+            <div style="font-size:.73rem;color:var(--muted);text-align:center;margin-top:.3rem">
+                数据来源: 17,379 条采样 800 点 · X=℃(temp×41) · Y=租赁量
+            </div>
+        </div>
+        <div class="card">
+            <h3><span class="ico"></span> 湿度 vs 租赁量 &mdash; 底部滑块缩放</h3>
+            <div class="chart-wrap"><div id="{{ charts['hum']['id'] }}" style="width:600px;height:340px;"></div></div>
+            <div style="font-size:.73rem;color:var(--muted);text-align:center;margin-top:.3rem">
+                数据来源: 17,379 条采样 800 点 · X=%(hum×100) · Y=租赁量
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">天气综合影响</div>
+    <div class="grid grid-2">
+<div class="card">
+    <h3><span class="ico"></span> 天气状况-租赁量箱线图</h3>
+    <div class="chart-wrap"><div id="{{ charts['box']['id'] }}" style="width:700px;height:400px;"></div></div>
+    <div style="font-size:.73rem;color:var(--muted);margin-top:.5rem;padding:.6rem;background:var(--bg-alt);border-radius:.4rem;">
+        <strong>箱线图解读：</strong>
+        <br>• <strong>箱子</strong> = Q1~Q3（25%~75% 分位），箱高 = IQR（四分位距）；<strong>中线</strong> = Q2（中位数，50% 分位）= 典型租赁量
+        <br>• <strong>须线</strong>：延伸至 1.5×IQR 范围内的最远点（上须 = Q3+1.5IQR，下须 = Q1−1.5IQR，截断到数据边界）
+        <br>• <strong>圆点</strong>：异常值（outliers），超出须线范围的极端值
+        <br><br><strong>各天气实际参数：</strong>
+        <br>① <strong>晴朗</strong>：中位数 164，Q1=48 / Q3=304（IQR=256），下须 1 ~ 上须 688，异常 24/800 条 → 分布最广、中位数最高
+        <br>② <strong>薄雾</strong>：中位数 120，Q1=34 / Q3=268（IQR=234），下须 1 ~ 上须 619 → 整体偏低，离散度略降
+        <br>③ <strong>小雪/小雨</strong>：中位数 63，Q1=20 / Q3=159（IQR=139），下须 1 ~ 上须 368，异常 53/800 条 → 波动极大，异常比例最高
+        <br>④ <strong>大雨/冰雹</strong>：总样本仅 3 条！中位数 36，Q1=30 / Q3=100 → 极端天气样本极少，阴雨天气租赁量仅为晴朗的 22~38%
+    </div>
+</div>
+        <div class="card">
+            <h3><span class="ico"></span> 天气多因素分析 (matplotlib)</h3>
+            <img class="static-img" src="/reports/weather_impact.png" style="max-width:100%;height:400px;object-fit:contain;" alt="天气影响">
+            <div class="static-wrap"><div class="caption">
+                <strong>解读：</strong> 2×2 子图 —— 左上：温度-租赁量散点（正相关趋势）；右上：湿度-租赁量（负相关）；左下：风速（影响极小）；右下：四种天气分组均值（大雨下降 64%）。
+            </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">特征相关性</div>
+    <div class="card">
+        <h3><span class="ico"></span> 特征相关性热力图 (matplotlib)</h3>
+        <img class="static-img" src="/reports/correlation_heatmap.png" style="max-width:100%;max-height:480px;object-fit:contain;" alt="相关热力图">
+        <div class="static-wrap"><div class="caption">
+            <strong>解读：</strong> 温度 (temp) 与租赁量 (cnt) 相关系数 <strong>+0.41</strong>（正相关），湿度 (hum) 与租赁量 <strong>-0.32</strong>（负相关），风速几乎为 0。registered 与 cnt 高度相关 (0.95)，casual 与 cnt 相关 0.70。
+        </div></div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+digraph make_heatmap {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="make_heatmap()", shape=ellipse, fillcolor="#FEF3C7"];
+
+    pivot [label="hour_df.pivot_table(\n  values='cnt',\n  index='weekday',\n  columns='hr',\n  aggfunc='mean'\n).fillna(0).round(0)", fillcolor="#DBEAFE"];
+
+    names [label="weekdays = \n[周日,周一,..,周六]\nx_labels = [f'{h}:00' for h in range(24)]", fillcolor="#FCE7F3"];
+
+    loop [label="for wi in range(7):\n  for h in range(24):\n    data.append([h, wi, v])", fillcolor="#DBEAFE"];
+
+    hm [label="HeatMap(chart_id=\n  'heatmap_main',\n  width=880px, height=440px\n)\n.add_xaxis(x_labels)\n.add_yaxis('租赁量', weekdays, data)", fillcolor="#DBEAFE"];
+
+    visual [label="VisualMapOpts(\n  min_=0, max_=500,\n  orient='horizontal',\n  pos_bottom='0%', pos_left='center'\n)", fillcolor="#FCE7F3"];
+
+    end [label="return _chart_meta(c)", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> pivot -> names -> loop -> hm -> visual -> end;
+}

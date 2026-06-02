@@ -1,0 +1,19 @@
+digraph notebook {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    sec1 [label="1. 初始化与数据加载\n字体 + 库 + 加载 + 质检", fillcolor="#A7F3D0"];
+    sec2 [label="2. 时间维度分析\n6 张 matplotlib 图", fillcolor="#FDE68A"];
+    sec3 [label="3. 天气影响分析\n散点 + 相关性热力图", fillcolor="#FDE68A"];
+    sec4 [label="4. 用户类型分析\n饼图 + 折线 + 统计", fillcolor="#FDE68A"];
+    sec5 [label="5. 机器学习预测\nRF(12 特征) → R²=0.85", fillcolor="#86EFAC"];
+    sec5_1 [label="5.1 特征组合消融\n4 组对比", fillcolor="#A7F3D0"];
+    sec5_2 [label="5.2 卡尔曼增强 ← 新增\n基础 vs RF+Kalman 对比\nR²=0.85 → 0.92", fillcolor="#FCA5A5"];
+    sec6 [label="6. 总结与发现\n+ 交互式工作台入口", shape=ellipse, fillcolor="#FDE68A"];
+
+    sec1 -> sec2 -> sec3 -> sec4 -> sec5;
+    sec5 -> sec5_1;
+    sec5_1 -> sec5_2;
+    sec5_2 -> sec6;
+}

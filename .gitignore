@@ -1,0 +1,128 @@
+# ================ 操作系统通用 ================
+# 临时文件
+*.tmp
+*.temp
+*.log
+*.log.*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# ================ Linux/Unix 系统 ================
+# 交换文件和备份文件
+*.swp
+*.swo
+*~
+.#*
+._*
+
+# 系统日志和缓存
+/var/log/
+/var/cache/
+.cache/
+.local/
+
+# 临时目录
+/tmp/
+/tmp/*
+/var/tmp/
+
+# ================ Windows 系统 ================
+# 可执行文件
+*.exe
+*.dll
+*.com
+*.bat
+*.cmd
+
+# 系统文件
+*.sys
+*.drv
+*.vxd
+*.scr
+*.cpl
+
+# 备份文件
+*.bak
+*.old
+*.backup
+*.sav
+
+# 系统文件夹
+$RECYCLE.BIN/
+System Volume Information/
+Desktop.ini
+*.lnk
+
+# ================ Python 项目 ================
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# 缓存和编译文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb.*.json
+
+# ================ MkDocs ================
+site/
+.mkdocs/
+
+# ================ 数据文件 ================
+*.csv
+*.xlsx
+*.xls
+*.json
+*.h5
+*.pkl
+*.pickle
+dataset/
+
+# ================ IDE 和编辑器 ================
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+.vim/
+.viminfo
+
+# ================ 构建和部署 ================
+dist/
+build/
+*.whl
+*.tar.gz
+*.zip
+*.rar
+
+# ================ 自定义目录 ================
+notebooks/reports/
+docs/assets/
+webapp/static/

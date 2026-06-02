@@ -1,0 +1,31 @@
+digraph user_type {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC"];
+
+    start [label="df", shape=ellipse, fillcolor="#FEF3C7"];
+
+    sums [label="df['casual'].sum()\ndf['registered'].sum()\ndf['cnt'].sum()", fillcolor="#DBEAFE"];
+
+    ratio_decide [label="cnt.sum() != 0 ?", shape=diamond, fillcolor="#FEF9C3"];
+    ratio [label="casual/ratio = 占比", fillcolor="#DBEAFE"];
+
+    by_work [label="groupby('workingday')\n聚合 casual/registered 均值", fillcolor="#DBEAFE"];
+
+    season_check [label="'season' in df ?", shape=diamond, fillcolor="#FEF9C3"];
+    by_season [label="groupby('season')\n聚合 casual/registered 均值", fillcolor="#DBEAFE"];
+
+    results [label="results (Dict)\n  total_stats / by_workingday\n  / by_season?", fillcolor="#FCE7F3"];
+    end [label="return results", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> sums -> ratio_decide;
+    ratio_decide -> ratio [label="True"];
+    ratio_decide -> results [label="False", style=dashed];
+    ratio -> results;
+    start -> by_work -> results;
+    start -> season_check;
+    season_check -> by_season [label="True"];
+    season_check -> results [label="False", style=dashed];
+    by_season -> results;
+    results -> end;
+}

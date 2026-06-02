@@ -1,0 +1,30 @@
+digraph module_predictor {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0F2FE", fontname="Noto Sans CJK SC"];
+    edge [fontname="Noto Sans CJK SC", fontsize=10];
+
+    start [label="DataFrame + y_series", shape=ellipse, fillcolor="#FEF3C7"];
+
+    subgraph cluster_predictor {
+        label="BikeSharePredictor (analysis.py:158-234)";
+        style="rounded,filled";
+        fillcolor="#F0F9FF";
+        fontname="Noto Sans CJK SC";
+
+        factory [label="_get_model\n工厂方法"];
+        prep [label="prepare_features\n选 11 基础特征(+hr)"];
+        train [label="train\nfit_transform + fit"];
+        pred [label="predict\ntransform + predict"];
+        ev [label="evaluate\nRMSE/MAE/R²"];
+        imp [label="get_feature_importance\n降序 DataFrame"];
+    }
+
+    end [label="y_pred / metrics / importance", shape=ellipse, fillcolor="#D1FAE5"];
+
+    start -> prep -> train -> pred -> ev -> end;
+    train -> factory [label="实例化"];
+    pred -> factory [label="复用 model"];
+    ev -> pred [label="内部调用"];
+    train -> imp [label="需要时"];
+    imp -> end [style=dashed];
+}

@@ -1,0 +1,12 @@
+digraph src_init {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor="#E0E7FF", fontname="Noto Sans CJK SC"];
+    bgcolor="white";
+
+    start [label="包导入\nimport src", shape=ellipse, fillcolor="#86EFAC"];
+    version [label="__version__ = \"1.0.0\""];
+    end_node [label="包初始化完成", shape=ellipse, fillcolor="#FCA5A5"];
+
+    start -> version;
+    version -> end_node;
+}
