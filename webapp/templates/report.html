@@ -38,14 +38,14 @@
             <div class="static-wrap"><div class="caption">
                 <strong>旺季：</strong> 秋季 (日均 5,644) &gt; 夏季 (4,992)<br>
                 <strong>淡季：</strong> 冬季 (4,728) &gt; 春季 (2,604)<br>
-                秋季日均是春季的 <strong>2.17 倍</strong>。春季为明显的运营短板。
+                秋季日均是春季的 <strong>2.12 倍</strong>。春季为明显的运营短板。
             </div></div>
         </div>
         <div class="card">
             <h3><span class="ico"></span> 时间序列趋势 + 7日移动平均</h3>
             <img class="static-img" src="/reports/time_trend.png" style="max-width:100%;" alt="时间趋势">
             <div class="static-wrap"><div class="caption">
-                <strong>年增长：</strong> 2011 年总量 124 万 → 2012 年 205 万，同比增长 <strong>+64.4%</strong><br>
+                <strong>年增长：</strong> 2011 年总量 124 万 → 2012 年 205 万，同比增长 <strong>+63.2%</strong><br>
                 <strong>周期：</strong> 每年 6-9 月为需求峰值，1-2 月为低谷，呈明显年周期。
             </div></div>
         </div>
@@ -76,7 +76,7 @@
                 <strong>温度：</strong> 正相关 (r=+0.405)，最适骑行温度 20-25℃<br>
                 <strong>湿度：</strong> 负相关 (r=-0.323)，湿冷天骑行意愿大幅下降<br>
                 <strong>风速：</strong> 几乎无影响 (r=+0.093)<br>
-                <strong>天气状况：</strong> 晴朗(205次/h) → 多云(-15%) → 小雨(-45%) → <strong>大雨(-64%)</strong><br>
+                <strong>天气状况：</strong> 晴朗(205次/h) → 多云(-14%) → 小雨(-46%) → <strong>大雨(-64%)</strong><br>
                 <strong>调度建议：</strong> 雨天推出动态折扣；接入天气 API 提前 24h 预测需求。
             </div></div>
         </div>
@@ -136,28 +136,28 @@
     <div class="card">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.82rem;line-height:1.7">
             <div>
-                <strong style="color:var(--accent)">P0 · 高峰调车</strong><br>
+                <strong style="color:var(--accent)">① 高峰调车</strong><br>
                 早 7:30 / 晚 16:30 前将车从低需求站调至写字楼/地铁站
             </div>
             <div>
-                <strong style="color:var(--accent)">P1 · 雨天运营</strong><br>
-                小雨(-45%)推"雨天半价"，大雨(-64%)推"会员免单"
+                <strong style="color:var(--accent)">② 雨天安全运营</strong><br>
+                雨天需求降 46%~64%，已不适合骑行，应减少投放并提前将车辆收入室内停放点，避免损坏
             </div>
             <div>
-                <strong style="color:var(--accent)">P1 · 用户分层</strong><br>
-                注册用户推月卡锁定 LTV · 临时用户周末景区营销
+                <strong style="color:var(--accent)">③ 用户分层运营</strong><br>
+                注册通勤用户推月卡/季卡绑定长期消费；临时用户周末推送景区骑行路线
             </div>
             <div>
-                <strong style="color:var(--accent)">P2 · 春季唤醒</strong><br>
+                <strong style="color:var(--accent)">④ 春季唤醒</strong><br>
                 春季(日均 2,604)是明显短板，价格促销+骑行节提振需求
             </div>
             <div>
-                <strong style="color:var(--accent)">P2 · 车队扩容</strong><br>
-                年增长 64% 需要相应扩车队，避免供不应求损伤体验
+                <strong style="color:var(--accent)">⑤ 车队扩容</strong><br>
+                年增长 63% 需要相应扩车队，避免供不应求损伤体验
             </div>
             <div>
-                <strong style="color:var(--accent)">P3 · ML 部署</strong><br>
-                部署 RF 预测模型到运营系统，按小时+站点粒度预测需求
+                <strong style="color:var(--accent)">⑥ ML 预测辅助决策</strong><br>
+                部署 RF 预测模型，按小时+站点粒度预测需求，指导调车和投放计划
             </div>
         </div>
     </div>

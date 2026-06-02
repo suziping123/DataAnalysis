@@ -262,7 +262,10 @@ def make_weather_box():
     c = (
         boxplot
         .add_xaxis(list(box_data.keys()))
-        .add_yaxis("", boxplot.prepare_data([box_data[k] for k in box_data.keys()]))
+        .add_yaxis("", boxplot.prepare_data([box_data[k] for k in box_data.keys()]),
+                   itemstyle_opts=opts.ItemStyleOpts(
+                       color="function(p){var c=['#5E6AD2','#F5A623','#E5484D','#A78BFA'];return c[p.dataIndex];}",
+                       border_color="#1A202C"))
         .set_global_opts(
             title_opts=opts.TitleOpts(title="天气状况-租赁量分布", pos_left="center",
                                       title_textstyle_opts=opts.TextStyleOpts(font_size=13)),

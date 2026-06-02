@@ -1,7 +1,7 @@
 # Part 3 · 应用层
 
 > 责任人：C · 范围：可视化（1 字体 + 10 画法）+ Web 应用（14 接口）+ 入口
-> 模块 A：`BikeShareVisualizer`（matplotlib + seaborn，`src/visualization.py:26-251`）
+> 模块 A：`BikeShareVisualizer`（matplotlib + seaborn，`10-林以诺.py:350-534`）
 > 模块 B：Web 仪表盘（pyecharts + flask，`webapp/app.py`）
 > 输入：清洗后的 `hour_df` / `day_df` + trainer/analysis 模块
 > 输出：PNG 图片 / pyecharts 图元 / Flask HTML 页面 / Base64 PNG / JSON API
@@ -23,7 +23,7 @@
 
 ### 1.2 `setup_chinese_font`
 
-**位置**：`src/visualization.py:7-25`\
+**位置**：`10-林以诺.py:13-26`（内联于 `BikeShareVisualizer` 类前）
 **签名**：`def setup_chinese_font()`
 
 **用途**：为 matplotlib 注册 Noto CJK 等宽字体，解决中文乱码。
@@ -37,7 +37,7 @@
 
 **预期效果**：所有中文 label 正常显示，负号用 Unicode minus
 
-**关键代码**（`src/visualization.py:7-24`）：
+**关键代码**（`10-林以诺.py:13-26`）：
 ```python
 def setup_chinese_font():
     import os
@@ -75,7 +75,7 @@ def setup_chinese_font():
 
 #### 1.3a `plot_weather_impact`
 
-**位置**：`src/visualization.py:94-129`\
+**位置**：`10-林以诺.py:404-434`\
 **签名**：`def plot_weather_impact(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
 
 **用途**：2×2 子图综合分析天气因素——温度/湿度/风速散点图 + 天气状况柱状图，展示各天气维度与租赁量的关系。
@@ -112,6 +112,10 @@ def plot_user_type_comparison(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![天气影响](../reports/weather_impact.png)
+
 **注意**：`temp` / `hum` / `windspeed` 被原始数据隐式缩放在 0-1 之间，绘图时手动还原：`temp*41`, `hum*100`, `windspeed*67`。
 
 **流程图**：
@@ -120,8 +124,8 @@ def plot_user_type_comparison(self, df: pd.DataFrame,
 
 #### 1.3b `plot_user_type_comparison`
 
-**位置**：`src/visualization.py:130-155`\
-**签名**：`def plot_user_type_comparison(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:436-453`\
+**签名**：`def plot_user_type_comparison(self, df, save=True)`
 
 **用途**：左饼图展示临时/注册用户总量占比，右折线图对比两类用户按小时的均值差异，直观显示用户行为模式。
 
@@ -156,14 +160,18 @@ def plot_user_type_comparison(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![用户类型对比](../reports/user_type_comparison.png)
+
 **流程图**：
 
 ![plot\_user\_type\_comparison](pic/part3/plot_user_type_comparison.png)
 
 #### 1.3c `plot_trend`
 
-**位置**：`src/visualization.py:156-176`\
-**签名**：`def plot_trend(self, df: pd.DataFrame, date_col: str = 'dteday', save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:455-471`\
+**签名**：`def plot_trend(self, df, date_col='dteday', save=True)`
 
 **用途**：按日期排序绘制租赁量日线 + 7 日移动平均（红宽线），用于发现长期增长/下降趋势。
 
@@ -193,7 +201,12 @@ def plot_trend(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![时间趋势](../reports/time_trend.png)
+
 **数学公式**（7 日移动平均）：
+
 $$\text{MA}_7(t) = \frac{1}{7}\sum_{i=t-6}^{t} x\_i$$
 
 **流程图**：
@@ -202,8 +215,8 @@ $$\text{MA}_7(t) = \frac{1}{7}\sum_{i=t-6}^{t} x\_i$$
 
 #### 1.3d `plot_hourly_pattern`
 
-**位置**：`src/visualization.py:37-55`\
-**签名**：`def plot_hourly_pattern(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:360-373`\
+**签名**：`def plot_hourly_pattern(self, df, save=True)`
 
 **用途**：按小时聚合 `cnt` 的均值与标准差，绘制折线 + 半透明标准差阴影，展示早（8 点）晚（17-18 点）双高峰模式。
 
@@ -233,12 +246,16 @@ def plot_trend(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![小时模式](../reports/hourly_pattern.png)
+
 **流程图**：![plot\_hourly\_pattern](pic/part3/plot_hourly_pattern.png)
 
 #### 1.3e `plot_daily_pattern`
 
-**位置**：`src/visualization.py:56-73`\
-**签名**：`def plot_daily_pattern(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:375-387`\
+**签名**：`def plot_daily_pattern(self, df, save=True)`
 
 **用途**：按星期分组（0=周日…6=周六），柱状图展示周末和工作日的日均租赁差异，误差棒表示标准差。
 
@@ -272,12 +289,16 @@ def plot_model_performance(self, y_true: np.ndarray, y_pred: np.ndarray,
     return fig
 ```
 
+**输出**：
+
+![日模式](../reports/daily_pattern.png)
+
 **流程图**：![plot\_daily\_pattern](pic/part3/plot_daily_pattern.png)
 
 #### 1.3f `plot_seasonal_pattern`
 
-**位置**：`src/visualization.py:74-93`\
-**签名**：`def plot_seasonal_pattern(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:389-402`\
+**签名**：`def plot_seasonal_pattern(self, df, save=True)`
 
 **用途**：按春/夏/秋/冬四色柱状图，展示季节性租赁差异，误差棒表示标准差。
 
@@ -306,12 +327,16 @@ def plot_seasonal_pattern(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![季节模式](../reports/seasonal_pattern.png)
+
 **流程图**：![plot\_seasonal\_pattern](pic/part3/plot_seasonal_pattern.png)
 
 #### 1.3g `plot_hour_weekday_heatmap`
 
-**位置**：`src/visualization.py:177-197`\
-**签名**：`def plot_hour_weekday_heatmap(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:473-485`\
+**签名**：`def plot_hour_weekday_heatmap(self, df, save=True)`
 
 **用途**：用 `pivot_table` 将 weekday × hr 交叉为矩阵，seaborn 热力图展示一周各天×各小时的租赁密度分布。
 
@@ -341,12 +366,16 @@ def plot_hour_weekday_heatmap(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![小时-星期热力图](../reports/hour_weekday_heatmap.png)
+
 **流程图**：![plot\_hour\_weekday\_heatmap](pic/part3/plot_hour_weekday_heatmap.png)
 
 #### 1.3h `plot_correlation_heatmap`
 
-**位置**：`src/visualization.py:198-212`\
-**签名**：`def plot_correlation_heatmap(self, df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:487-498`\
+**签名**：`def plot_correlation_heatmap(self, df, save=True)`
 
 **用途**：选取 14 个数值列计算皮尔逊相关矩阵，用 coolwarm 热力图可视化特征间的线性相关性。
 
@@ -370,7 +399,12 @@ def plot_correlation_heatmap(self, df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![相关性热力图](../reports/correlation_heatmap.png)
+
 **数学公式**（皮尔逊相关系数）：
+
 $$r = \frac{\sum\_{i=1}^n (x\_i - \bar{x})(y\_i - \bar{y})}
 {\sqrt{\sum\_{i=1}^n (x\_i - \bar{x})^2}\sqrt{\sum\_{i=1}^n (y\_i - \bar{y})^2}}$$
 
@@ -378,8 +412,8 @@ $$r = \frac{\sum\_{i=1}^n (x\_i - \bar{x})(y\_i - \bar{y})}
 
 #### 1.3i `plot_feature_importance`
 
-**位置**：`src/visualization.py:213-227`\
-**签名**：`def plot_feature_importance(self, importance_df: pd.DataFrame, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:500-512`\
+**签名**：`def plot_feature_importance(self, importance_df, save=True)`
 
 **用途**：接收模型特征重要性 DataFrame（列：feature / importance），用 viridis 渐变色横向条形图展示，倒序排列使最高重要性特征位于顶部。
 
@@ -403,12 +437,16 @@ def plot_feature_importance(self, importance_df: pd.DataFrame,
     return fig
 ```
 
+**输出**：
+
+![特征重要性](../reports/feature_importance.png)
+
 **流程图**：![plot\_feature\_importance](pic/part3/plot_feature_importance.png)
 
 #### 1.3j `plot_model_performance`
 
-**位置**：`src/visualization.py:228-251`\
-**签名**：`def plot_model_performance(self, y_true: np.ndarray, y_pred: np.ndarray, save: bool = True) -> plt.Figure`
+**位置**：`10-林以诺.py:514-534`\
+**签名**：`def plot_model_performance(self, y_true, y_pred, save=True)`
 
 **用途**：双子图——左为预测值 vs 真实值散点 + y=x 参考线，右为残差频数直方图 + 零线标记，直观评估预测偏差与误差分布。
 
@@ -441,7 +479,12 @@ def plot_model_performance(self, y_true: np.ndarray, y_pred: np.ndarray,
     return fig
 ```
 
+**输出**：
+
+![模型性能](../reports/model_performance.png)
+
 **数学公式**（残差 = 真实值 - 预测值）：
+
 $$e\_i = y\_i - \hat{y}\_i$$
 
 **流程图**：![plot\_model\_performance](pic/part3/plot_model_performance.png)
@@ -969,6 +1012,7 @@ def make_weather_box():
 ```
 
 **各天气实际参数**（采样 800 点/组，random_state=42）：
+
 | 天气类型 | 样本数 | Q1 | Q2(中位数) | Q3 | IQR | 须线下沿 | 须线上沿 | 异常点数 |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | ① 晴朗/少云 | 800 | 48 | **164** | 304 | 256 | 1 | 688 | 24 |
@@ -1020,6 +1064,7 @@ def make_model_bar():
 **流程图**：![make\_model\_bar](pic/part3/make_model_bar.png)
 
 **数学公式**（模型对比指标）：
+
 $$\text{RMSE} = \sqrt{\frac{1}{n}\sum\_{i=1}^n (y\_i - \hat{y}\_i)^2}$$
 $$R^2 = 1 - \frac{\sum\_i (y\_i - \hat{y}\_i)^2}{\sum\_i (y\_i - \bar{y})^2}$$
 
@@ -1319,4 +1364,37 @@ CHART_CACHE = {
 - **`model_comparison_plot`** **路由每次请求都实时计算 RF+Kalman** —— 存在性能风险（\~200ms/次）
 - **make\_prediction\_compare\_scatter 与 generate\_prediction\_residual\_plot\_base64 代码高度重复** —— 前者 pyecharts 后者 matplotlib，但 RF+Kalman 计算逻辑完全一致 —— 未共用是重构机会
 - **Web 应用目前无模板文件**（`render_template` 调用的 `.html` 文件未包含在仓库中）
+
+## 5. 运行结果
+
+### 5.1 静态图片
+
+运行 `python 10-林以诺.py` 后，所有 matplotlib 图表输出至 `notebooks/reports/`：
+
+| 图表 | 文件 |
+|:---|:---|
+| 小时模式 | `notebooks/reports/hourly_pattern.png` |
+| 日模式 | `notebooks/reports/daily_pattern.png` |
+| 季节模式 | `notebooks/reports/seasonal_pattern.png` |
+| 天气影响 | `notebooks/reports/weather_impact.png` |
+| 用户类型对比 | `notebooks/reports/user_type_comparison.png` |
+| 时间趋势 | `notebooks/reports/time_trend.png` |
+| 小时-星期热力图 | `notebooks/reports/hour_weekday_heatmap.png` |
+| 相关性热力图 | `notebooks/reports/correlation_heatmap.png` |
+| 特征重要性 | `notebooks/reports/feature_importance.png` |
+| 特征重要性对比 | `notebooks/reports/feature_importance_compare.png` |
+| 模型性能 | `notebooks/reports/model_performance.png` |
+| 预测散点对比 | `notebooks/reports/prediction_scatter_compare.png` |
+
+### 5.2 Web 截图
+
+以下为 Web 仪表盘页面的运行截图，请自行粘贴：
+
+- **总览页**（`/overview`）：【此处粘贴截图】
+- **时间分析页**（`/time`）：【此处粘贴截图】
+- **天气影响页**（`/weather`）：【此处粘贴截图】
+- **用户与季节页**（`/user_season`）：【此处粘贴截图】
+- **模型对比页**（`/compare`）：【此处粘贴截图】
+- **实时预测页**（`/predict`）：【此处粘贴截图】
+- **分析报告页**（`/report`）：【此处粘贴截图】
 

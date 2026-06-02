@@ -126,3 +126,6 @@ build/
 notebooks/reports/
 docs/assets/
 webapp/static/
+
+# 大模型文件（webapp 启动时自动重新训练生成）
+*.joblib

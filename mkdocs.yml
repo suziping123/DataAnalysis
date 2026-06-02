@@ -42,6 +42,7 @@ nav:
       - 模型预测: detail/part2_model.md
       - 应用层: detail/part3_application.md
       - 函数索引: detail/index.md
+      - 报告: detail/report.md
   - 分析发现: findings.md
   - 流程图: flowcharts.md
   - 代码解析: code_explanation.md

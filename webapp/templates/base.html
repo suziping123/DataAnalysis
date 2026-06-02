@@ -83,7 +83,10 @@
 
         .chart-wrap{display:flex;justify-content:center}
 
-        .static-img{border-radius:8px;border:1px solid var(--border);display:block;margin:0 auto;background:#fff}
+        .static-img{border-radius:8px;border:1px solid var(--border);display:block;margin:0 auto;background:#fff;cursor:zoom-in;transition:opacity .2s}
+        .static-img:hover{opacity:.75}
+        #lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;cursor:zoom-out;align-items:center;justify-content:center}
+        #lightbox img{max-width:92vw;max-height:92vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,0.5)}
         .static-wrap{position:relative}
         .static-wrap .caption{
             font-size:.76rem;color:var(--muted);margin-top:.6rem;line-height:1.5;
@@ -180,6 +183,18 @@
         ch.setOption(opts);
         window.addEventListener('resize',function(){ch.resize()});
     });
+})();
+</script>
+
+<div id="lightbox"><img id="lightbox-img" src=""></div>
+<script>
+(function(){
+    var lb=document.getElementById('lightbox'),li=document.getElementById('lightbox-img');
+    document.querySelectorAll('.static-img').forEach(function(img){
+        img.addEventListener('click',function(e){e.stopPropagation();li.src=this.src;lb.style.display='flex'});
+    });
+    lb.addEventListener('click',function(){this.style.display='none'});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.style.display='none'});
 })();
 </script>
 </body>

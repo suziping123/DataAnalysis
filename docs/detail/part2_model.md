@@ -28,23 +28,25 @@
 **设计模式**：通用训练-预测-评估器，model_type 工厂切换
 
 **核心思想**：
+
 - 用 `self.model = None` + `self.scaler = StandardScaler()` 封装数据预处理
 - `_get_model()` 是工厂方法，支持 3 种算法
 - `feature_names` 记录训练时的列顺序，`get_feature_importance` 需要它
 
 ### 1.2 `_get_model`
 
-**位置**：`src/analysis.py:165-173`  
-**签名**：`def _get_model(self) -> 模型实例`
+**位置**：`10-林以诺.py:264-271`  
+**签名**：`def _get_model(self)`
 
 **用途**：根据 `self.model_type` 返回具体模型实例（RF / GB / Linear）。
 
 **关键逻辑**：
+
 1. `if/elif/elif/else` 简单分支
 2. RF 和 GB 用 `n_estimators=100, random_state=42` 保证可复现
 3. 未知类型抛 `ValueError`
 
-**关键代码**（`src/analysis.py:165-173`）：
+**关键代码**（`10-林以诺.py:264-271`）：
 ```python
 def _get_model(self):
     if self.model_type == 'random_forest':
@@ -63,19 +65,20 @@ def _get_model(self):
 
 ### 1.3 `prepare_features`
 
-**位置**：`src/analysis.py:175-190`  
-**签名**：`def prepare_features(self, df: pd.DataFrame) -> Tuple[pd.DataFrame, list]`
+**位置**：`10-林以诺.py:273-279`  
+**签名**：`def prepare_features(self, df)`
 
 **用途**：从原始 df 中提取 11 基础特征（+hr），返回 X 与列名列表。
 
 **关键逻辑**：
+
 1. `df.copy()` 不修改原数据
 2. **基础特征硬编码 11 列**：`season, yr, mnth, holiday, weekday, workingday, weathersit, temp, atemp, hum, windspeed`
 3. `'hr' in df` 时追加 `hr`（兼容 day 和 hour 数据集）
 4. `available = [f for f in base if f in df]` —— 防御缺失列
 5. 返回 `(X, features)` 元组
 
-**关键代码**（`src/analysis.py:175-190`）：
+**关键代码**（`10-林以诺.py:273-279`）：
 ```python
 def prepare_features(self, df: pd.DataFrame) -> Tuple[pd.DataFrame, list]:
     df = df.copy()                                                          # 不修改原始 df
@@ -97,18 +100,19 @@ def prepare_features(self, df: pd.DataFrame) -> Tuple[pd.DataFrame, list]:
 
 ### 1.4 `train`
 
-**位置**：`src/analysis.py:192-198`  
+**位置**：`10-林以诺.py:281-284`  
 **签名**：`def train(self, X_train, y_train)`
 
 **用途**：fit_transform 标准化 + fit 模型，记录特征名。
 
 **关键逻辑**：
+
 1. `self.model = self._get_model()` 工厂实例化
 2. `self.feature_names = X_train.columns.tolist()` **关键**：importance 需要列名
 3. `scaler.fit_transform(X_train)` —— 在 train 上 fit，不能在 test 上 fit（防泄漏）
 4. `model.fit(X_train_scaled, y_train)` 实际训练
 
-**关键代码**（`src/analysis.py:192-198`）：
+**关键代码**（`10-林以诺.py:281-284`）：
 ```python
 def train(self, X_train: pd.DataFrame, y_train: pd.Series):
     self.model = self._get_model()                                          # 工厂创建模型实例
@@ -118,6 +122,7 @@ def train(self, X_train: pd.DataFrame, y_train: pd.Series):
 ```
 
 **数学公式**（Z-score 标准化）：
+
 $$X_{\text{scaled}} = \frac{X - \bar{X}}{\sigma_X}$$
 
 **流程图**：
@@ -126,17 +131,18 @@ $$X_{\text{scaled}} = \frac{X - \bar{X}}{\sigma_X}$$
 
 ### 1.5 `predict`
 
-**位置**：`src/analysis.py:200-205`  
-**签名**：`def predict(self, X: pd.DataFrame) -> np.ndarray`
+**位置**：`10-林以诺.py:286-289`  
+**签名**：`def predict(self, X)`
 
 **用途**：用已训练模型预测。
 
 **关键逻辑**：
+
 1. **状态检查**：`if self.model is None: raise ValueError("Model not trained yet!")`
 2. `scaler.transform(X)` —— 用 train 时 fit 的 scaler
 3. `model.predict(X_scaled)` 返回 ndarray
 
-**关键代码**（`src/analysis.py:200-205`）：
+**关键代码**（`10-林以诺.py:286-289`）：
 ```python
 def predict(self, X: pd.DataFrame) -> np.ndarray:
     if self.model is None:                                                  # 先检查是否已训练
@@ -151,17 +157,18 @@ def predict(self, X: pd.DataFrame) -> np.ndarray:
 
 ### 1.6 `evaluate`
 
-**位置**：`src/analysis.py:207-216`  
-**签名**：`def evaluate(self, X_test, y_test) -> Dict[str, float]`
+**位置**：`10-林以诺.py:291-295`  
+**签名**：`def evaluate(self, X_test, y_test)`
 
 **用途**：算 3 个回归指标。
 
 **关键逻辑**：
+
 1. `y_pred = self.predict(X_test)` 内部调用 predict
 2. 三指标并行
 3. 返回 `{'rmse': ..., 'mae': ..., 'r2': ...}`
 
-**关键代码**（`src/analysis.py:207-216`）：
+**关键代码**（`10-林以诺.py:291-295`）：
 ```python
 def evaluate(self, X_test: pd.DataFrame,
               y_test: pd.Series) -> Dict[str, float]:
@@ -175,8 +182,11 @@ def evaluate(self, X_test: pd.DataFrame,
 ```
 
 **数学公式**（回归评估三指标）：
+
 $$\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^n (y_i - \hat{y}_i)^2}$$
+
 $$\text{MAE} = \frac{1}{n}\sum_{i=1}^n |y_i - \hat{y}_i|$$
+
 $$R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2}$$
 
 **流程图**：
@@ -185,19 +195,20 @@ $$R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2}$$
 
 ### 1.7 `get_feature_importance`
 
-**位置**：`src/analysis.py:218-234`  
-**签名**：`def get_feature_importance(self) -> pd.DataFrame`
+**位置**：`10-林以诺.py:297-306`  
+**签名**：`def get_feature_importance(self)`
 
 **用途**：取模型特征重要性，按降序返回。
 
 **关键逻辑**：
+
 1. 三级降级：`feature_importances_` → `coef_` → 报错
    - RF/GB 用 `feature_importances_`（Gini 重要性）
    - LinearRegression 用 `np.abs(coef_)`（系数绝对值）
 2. 构造 DataFrame 并 `sort_values('importance', ascending=False)` 降序
 3. **必须先 train**，否则 `feature_names` 为 None
 
-**关键代码**（`src/analysis.py:218-234`）：
+**关键代码**（`10-林以诺.py:297-306`）：
 ```python
 def get_feature_importance(self) -> pd.DataFrame:
     if self.model is None:                                                  # 必须先训练
@@ -215,6 +226,10 @@ def get_feature_importance(self) -> pd.DataFrame:
     return importance_df                                                    # 返回排序后的 DataFrame
 ```
 
+**输出**：
+
+![特征重要性](../reports/feature_importance.png)
+
 **流程图**：
 
 ![get_feature_importance](pic/part2/get_feature_importance.png)
@@ -228,18 +243,20 @@ def get_feature_importance(self) -> pd.DataFrame:
 ![KalmanFilter1D 模块概览](pic/part2/part2_module_kalman.png)
 
 **为什么需要卡尔曼**：
+
 - 原始 `cnt` 时序含大量小时级噪声
 - 卡尔曼滤波器把"测量值"和"模型预测"融合，输出更平滑的"长期趋势"
 - 把这个趋势作为新特征喂给树模型，相当于给模型一个"看透噪声"的眼睛
 
 ### 2.2 `KalmanFilter1D.filter`（⭐ 核心 5 步公式）
 
-**位置**：`src/analysis.py:246-260`  
-**签名**：`def filter(self, measurement: float) -> float`
+**位置**：`10-林以诺.py:317-328`  
+**签名**：`def filter(self, measurement)`
 
 **用途**：单步卡尔曼滤波 —— 输入一个测量值，返回滤波后的估计值。
 
 **参数 / 返回**：
+
 | 参数 | 类型 | 默认 | 说明 |
 |:---|:---|:---|:---|
 | `self.process_variance` | `float` | `1e-5` | 过程方差 Q（系统演化噪声） |
@@ -259,11 +276,12 @@ def get_feature_importance(self) -> pd.DataFrame:
 | ⑤ 后验协方差 | $P_k = (1 - K_k) P_k^-$ | 更新不确定性 |
 
 **关键逻辑**：
+
 1. 首次调用时 `initialized=False` —— 用测量值初始化
 2. 后续按 5 步更新
 3. 状态保存在 `self.posterior_estimate` 与 `self.posterior_error_estimate`，跨调用累积
 
-**关键代码**（`src/analysis.py:246-260`）：
+**关键代码**（`10-林以诺.py:317-328`）：
 ```python
 def filter(self, measurement: float) -> float:
     if not self.initialized:                                                # 首次调用：用测量值初始化
@@ -288,10 +306,15 @@ def filter(self, measurement: float) -> float:
 ```
 
 **数学公式**（5 步完整推导）：
+
 $$x_k^- = x_{k-1}$$
+
 $$P_k^- = P_{k-1} + Q$$
+
 $$K_k = \frac{P_k^-}{P_k^- + R}$$
+
 $$x_k = x_k^- + K_k(z_k - x_k^-)$$
+
 $$P_k = (1 - K_k) P_k^-$$
 
 **流程图**：
@@ -300,19 +323,20 @@ $$P_k = (1 - K_k) P_k^-$$
 
 ### 2.3 `KalmanFilter1D.filter_batch`
 
-**位置**：`src/analysis.py:262-266`  
-**签名**：`def filter_batch(self, measurements: np.ndarray) -> np.ndarray`
+**位置**：`10-林以诺.py:330-334`  
+**签名**：`def filter_batch(self, measurements)`
 
 **用途**：对整个时序数组逐元素调用 `filter`，返回同形状估计数组。
 
 **关键逻辑**：
+
 1. `np.zeros_like(measurements)` 预分配
 2. `for i, z in enumerate(...)` Python 循环
 3. `estimates[i] = self.filter(z)` —— **状态在 self 内累积**，因此按时间顺序遍历很重要
 
 **注意**：必须**先按时间排序**（用 `add_kalman_feature` 自动处理）
 
-**关键代码**（`src/analysis.py:262-266`）：
+**关键代码**（`10-林以诺.py:330-334`）：
 ```python
 def filter_batch(self, measurements: np.ndarray) -> np.ndarray:
     estimates = np.zeros_like(measurements)                                 # 预分配与输入同形状的数组
@@ -327,12 +351,13 @@ def filter_batch(self, measurements: np.ndarray) -> np.ndarray:
 
 ### 2.4 `KalmanFilter1D.add_kalman_feature`（静态工厂）
 
-**位置**：`src/analysis.py:268-289`  
-**签名**：`@staticmethod def add_kalman_feature(df, column='cnt', process_variance=1e-5, measurement_variance=0.5**2) -> pd.DataFrame`
+**位置**：`10-林以诺.py:336-347`  
+**签名**：`@staticmethod def add_kalman_feature(df, column='cnt', process_variance=1e-5, measurement_variance=0.5**2)`
 
 **用途**：在 DataFrame 上**一行调用**完成"排序 + 批量滤波 + 新增列"。
 
 **参数 / 返回**：
+
 | 参数 | 类型 | 默认 | 说明 |
 |:---|:---|:---|:---|
 | `df` | `pd.DataFrame` | — | 必须含 `column` 列 |
@@ -343,6 +368,7 @@ def filter_batch(self, measurements: np.ndarray) -> np.ndarray:
 返回 df 副本，新增 `{column}_kalman_trend` 列。
 
 **关键逻辑**：
+
 1. `df.copy()` 不修改原数据
 2. **列存在性检查**：`if column not in df: raise ValueError`
 3. **智能排序**：
@@ -353,7 +379,7 @@ def filter_batch(self, measurements: np.ndarray) -> np.ndarray:
 5. `kf.filter_batch(df[column].values.astype(float))`
 6. 新列名 `f'{column}_kalman_trend'`
 
-**关键代码**（`src/analysis.py:268-289`）：
+**关键代码**（`10-林以诺.py:336-347`）：
 ```python
 @staticmethod
 def add_kalman_feature(df: pd.DataFrame,
@@ -397,7 +423,7 @@ def add_kalman_feature(df: pd.DataFrame,
 
 ## 3. 端到端演示：`demo_kalman_enhancement.main`
 
-**位置**：`demo_kalman_enhancement.py:6-86`  
+**位置**：`10-林以诺.py:537-661`（`__main__` 入口）  
 **签名**：`def main()`
 
 **用途**：完整演示"基础 vs 增强"模型对比，9 步输出全部指标。
@@ -461,6 +487,12 @@ def main():
     print(importance_df.head(10))                                           # 打印 Top10
 ```
 
+**输出**：
+
+![模型性能](../reports/model_performance.png)
+
+![预测散点对比](../reports/prediction_scatter_compare.png)
+
 **实测结果**（来自 notebook 5.2 节）：
 
 | 指标 | 基础模型 | 增强模型 | 改进率 |
@@ -507,3 +539,21 @@ def main():
 - **特征重要性 RF vs LR 不同源**：RF 用 `feature_importances_`，LR 用 `|coef_`，注意 `get_feature_importance` 内的 hasattr 降级
 - **demo_kalman_enhancement.main 是教学脚本** —— 打印详细过程，不适合生产
 - **webapp/app.py 中两处独立的 Kalman 调用** —— `make_prediction_compare_scatter` 与 `generate_prediction_residual_plot_base64`，Q=1e-5 R=0.5²
+
+## 6. 运行结果
+
+### 6.1 核心指标表
+
+| 模型 | RMSE | R² | 特征重要性 Top1 |
+|:---|---:|---:|:---|
+| 基础 RF | 72.05 | 0.8529 | hr（60.59%） |
+| RF + Kalman | 53.32 | 0.9195 | hr（53.50%）+ kalman_trend（30.46%） |
+
+### 6.2 输出图片
+
+| 图表 | 文件 |
+|:---|:---|
+| 特征重要性 | `notebooks/reports/feature_importance.png` |
+| 特征重要性对比 | `notebooks/reports/feature_importance_compare.png` |
+| 模型性能 | `notebooks/reports/model_performance.png` |
+| 预测散点对比 | `notebooks/reports/prediction_scatter_compare.png` |

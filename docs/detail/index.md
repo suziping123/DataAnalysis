@@ -46,12 +46,12 @@ docs/detail/
 
 | # | 函数 | 位置 | 一句话 | 流程图 |
 |:--:|:---|:---|:---|:---:|
-| 1 | `time_pattern_analysis` | `src/analysis.py:16-27` | 按小时聚合 cnt 的 5 统计量 + 用户类型均值 | [png](pic/part1/time_pattern_analysis.png) |
-| 2 | `weather_impact_analysis` | `src/analysis.py:29-42` | weathersit 分组 + 7 列相关矩阵 | [png](pic/part1/weather_impact_analysis.png) |
-| 3 | `user_type_analysis` | `src/analysis.py:44-66` | casual/registered 占比 + workingday/season 分组 | [png](pic/part1/user_type_analysis.png) |
-| 4 | `trend_analysis` | `src/analysis.py:68-80` | 7 日移动平均 + 百分比变化 | [png](pic/part1/trend_analysis.png) |
-| 5 | `detect_anomalies` | `src/analysis.py:82-92` | Z-score 异常检测，新增 is_anomaly 列 | [png](pic/part1/detect_anomalies.png) |
-| 6 | `feature_combination_comparison` | `src/analysis.py:94-155` | 4 种特征组合消融实验，返回 RMSE/MAE/R²/特征数 | [png](pic/part1/feature_combination_comparison.png) |
+| 1 | `time_pattern_analysis` | `10-林以诺.py:191-196` | 按小时聚合 cnt 的 5 统计量 + 用户类型均值 | [png](pic/part1/time_pattern_analysis.png) |
+| 2 | `weather_impact_analysis` | `10-林以诺.py:199-202` | weathersit 分组 + 7 列相关矩阵 | [png](pic/part1/weather_impact_analysis.png) |
+| 3 | `user_type_analysis` | `10-林以诺.py:205-211` | casual/registered 占比 + workingday/season 分组 | [png](pic/part1/user_type_analysis.png) |
+| 4 | `trend_analysis` | `10-林以诺.py:214-218` | 7 日移动平均 + 百分比变化 | [png](pic/part1/trend_analysis.png) |
+| 5 | `detect_anomalies` | `10-林以诺.py:221-228` | Z-score 异常检测，新增 is_anomaly 列 | [png](pic/part1/detect_anomalies.png) |
+| 6 | `feature_combination_comparison` | `10-林以诺.py:231-254` | 4 种特征组合消融实验，返回 RMSE/MAE/R²/特征数 | [png](pic/part1/feature_combination_comparison.png) |
 
 ### 4.2 Part 2 · 模型预测（10 函数，核心）
 
@@ -157,4 +157,4 @@ done
 - 头号特征 `hr`（小时）单独贡献 60.59% 重要性
 - 卡尔曼趋势特征单独贡献 **30.46%** 重要性（增强模型）
 
-> 详细对比见 [notebooks/reports/feature_importance_compare.png](../../notebooks/reports/feature_importance_compare.png)
+> 详细对比见 [notebooks/reports/feature_importance_compare.png](../reports/feature_importance_compare.png)

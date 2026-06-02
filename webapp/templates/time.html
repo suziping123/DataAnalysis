@@ -14,7 +14,7 @@
         <h3><span class="ico"></span> 小时-星期需求热力图 &mdash; hover 查看详情</h3>
         <div class="chart-wrap"><div id="{{ charts['heatmap']['id'] }}" style="width:880px;height:440px;"></div></div>
         <div class="caption" style="margin-top:.6rem;font-size:.76rem;color:var(--muted);text-align:center">
-            色深 = 需求越高 · 工作日早8点&晚17点为深色竖带 · 周末午后为大面积热点
+            色深=需求越高 · 工作日呈现"两竖条"（早8+晚17） · 周末呈现"一大片"（午后团状） · hover查看具体数值
         </div>
     </div>
 </div>
@@ -34,22 +34,13 @@
 </div>
 
 <div class="section">
-    <div class="section-title">辅助图表</div>
-    <div class="grid grid-2">
-        <div class="card">
-            <h3><span class="ico"></span> 星期模式 (matplotlib)</h3>
-            <img class="static-img" src="/reports/daily_pattern.png" style="max-width:100%;height:380px;object-fit:contain;" alt="星期模式">
-            <div class="static-wrap"><div class="caption">
-                <strong>解读：</strong> 工作日与周末差异不大（波动仅 19 次/h），说明共享单车兼具通勤与休闲双重功能。
-            </div></div>
-        </div>
-        <div class="card">
-            <h3><span class="ico"></span> 小时-星期热力图 (matplotlib)</h3>
-            <img class="static-img" src="/reports/hour_weekday_heatmap.png" style="max-width:100%;height:380px;object-fit:contain;" alt="小时-星期热力图">
-            <div class="static-wrap"><div class="caption">
-                <strong>解读：</strong> 7×24 色块，YlOrRd 配色（浅黄→深红）。工作日呈现"两竖条"，周末呈现"一大片"，两类模式泾渭分明。
-            </div></div>
-        </div>
+    <div class="section-title">星期模式</div>
+    <div class="card">
+        <h3><span class="ico"></span> 星期维度 (matplotlib · 点击查看大图)</h3>
+        <img class="static-img" src="/reports/daily_pattern.png" style="max-width:100%;object-fit:contain;" alt="星期模式">
+        <div class="static-wrap"><div class="caption">
+            <strong>解读：</strong> 工作日与周末差异不大（波动仅 19 次/h），共享单车兼具通勤与休闲双重功能。
+        </div></div>
     </div>
 </div>
 

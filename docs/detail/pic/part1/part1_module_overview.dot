@@ -6,7 +6,7 @@ digraph module_overview {
     start [label="DataFrame df", shape=ellipse, fillcolor="#FEF3C7"];
 
     subgraph cluster_analyzer {
-        label="BikeShareAnalyzer (analysis.py:12-155)";
+        label="BikeShareAnalyzer (10-林以诺.py:189-254)";
         style="rounded,filled";
         fillcolor="#F0F9FF";
         fontname="Noto Sans CJK SC";
